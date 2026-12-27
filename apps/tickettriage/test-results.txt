@@ -1,0 +1,4 @@
+PASS sample rule outcomes (10/10); quoted multiline CSV, BOM, malformed/missing headers, duplicate IDs, formula-safe export.
+PASS quick/search/category filters, human override, escalation, persistence, filtered CSV download and original-rule restore.
+PASS invalid import preserves queue; valid example CSV import/reset; empty filter and example download.
+PASS responsive widths 1440, 1024, 760, 390, 360 and 320; mobile detail focus; no JS errors.

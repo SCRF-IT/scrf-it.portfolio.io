@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';const {chromium}=createRequire(import.meta.url)('playwright');
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import path from 'node:path';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+const here=path.dirname(fileURLToPath(import.meta.url)),root=path.dirname(here),url=pathToFileURL(path.join(root,'index.html')).href;
+const tmp=await fs.mkdtemp(path.join(os.tmpdir(),'studysprint-'));
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage','--single-process','--no-zygote','--disable-gpu']});
+try{
+  const page=await browser.newPage({viewport:{width:1380,height:1000},acceptDownloads:true});const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
+  await page.goto(url);await page.locator('#sample').click();assert.equal(await page.locator('#total').innerText(),'6');await page.screenshot({path:path.join(root,'screenshot.png'),fullPage:true});
+  await page.locator('#reveal').click();assert.match(await page.locator('#answer').innerText(),/domain names/);await page.locator('#known').click();assert.equal(await page.locator('#mastered').innerText(),'1');assert.equal(await page.locator('#accuracy').innerText(),'100%');await page.reload();assert.equal(await page.locator('#mastered').innerText(),'1');
+  await page.locator('#quizMode').click();await page.locator('#quizAnswer').fill('not a match');await page.locator('#quizForm button').click();assert.match(await page.locator('#feedback').innerText(),/self-grade/);await page.locator('#again').click();assert.equal(await page.locator('#accuracy').innerText(),'50%');
+  await page.locator('#title').fill('Test deck');await page.locator('#outline').fill('heading only');await page.locator('#generate').click();assert.match(await page.locator('#builderStatus').innerText(),/at least one/);await page.locator('#outline').fill('- A: Alpha\n- B | Beta\n3. C — Charlie\nignored heading');await page.locator('#generate').click();assert.equal(await page.locator('#total').innerText(),'3');
+  await page.getByRole('button',{name:'Edit A',exact:true}).click();await page.locator('#editA').fill('Updated');await page.getByRole('button',{name:'Save card'}).click();await page.locator('#flashMode').click();await page.locator('#reveal').click();assert.equal(await page.locator('#answer').innerText(),'Updated');
+  await page.locator('#addBlank').click();await page.locator('#editQ').fill('D');await page.locator('#editA').fill('Delta');await page.getByRole('button',{name:'Save card'}).click();assert.equal(await page.locator('#total').innerText(),'4');
+  const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#export').click()]);const saved=path.join(tmp,'export.json');await download.saveAs(saved);const json=JSON.parse(await fs.readFile(saved,'utf8'));assert.equal(json.cards.length,4);assert.equal(json.cards[0].a,'Updated');
+  await page.locator('#importFile').setInputFiles(path.join(here,'sample-deck.json'));await page.waitForFunction(()=>document.getElementById('decktitle').textContent==='Botany basics');assert.equal(await page.locator('#total').innerText(),'2');assert.equal(await page.locator('#mastered').innerText(),'1');assert.equal(await page.locator('#question').innerText(),'Stomata');
+  await page.locator('#duration').selectOption('60');await page.locator('#startTimer').click();await page.waitForTimeout(1250);assert.notEqual(await page.locator('#clock').innerText(),'01:00');await page.locator('#startTimer').click();assert.equal(await page.locator('#timerStatus').innerText(),'Sprint paused.');await page.locator('#resetTimer').click();assert.equal(await page.locator('#clock').innerText(),'01:00');
+  await page.setViewportSize({width:390,height:844});await page.locator('#sample').click();assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.screenshot({path:path.join(root,'screenshot-mobile.png'),fullPage:true});await page.setViewportSize({width:320,height:720});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);console.log('PASS sample, reveal/grade, progress, reload persistence, quiz feedback, invalid/valid parser, edit/add, export/import, timer, mobile overflow and no page errors.');
+}finally{await browser.close();await fs.rm(tmp,{recursive:true,force:true})}

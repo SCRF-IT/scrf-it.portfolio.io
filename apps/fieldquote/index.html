@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FieldQuote · SCRF Industry Lab</title>
+<meta name="description" content="A browser-based field service quote builder with editable line items, configurable tax and instant printable estimates.">
+<meta name="theme-color" content="#111514">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<style>
+:root{color-scheme:dark;--bg:#111514;--surface:#171c1a;--surface2:#202822;--line:#354039;--accent:#d6fc72;--text:#f1f5ef;--muted:#abb9ae;--dim:#899b8f;--teal:#8cc9b1;--red:#fbb4a0;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 var(--sans)}a{color:inherit}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.shell{width:min(1320px,calc(100% - 52px));margin:auto}.topbar{border-bottom:1px solid var(--line);padding:16px 0;background:#141a16}.topbar .shell{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.brand{font-weight:850;font-size:22px;line-height:1;letter-spacing:-.08em;text-decoration:none;display:flex;gap:8px;align-items:center}.brand span{color:var(--accent)}.brandmark{display:grid;grid-template-columns:repeat(2,8px);grid-template-rows:repeat(2,8px);gap:2px;transform:rotate(-12deg)}.brandmark i{display:block;border-radius:2px;background:var(--accent)}.brandmark i:nth-child(2){opacity:.5}.brandmark i:nth-child(3){opacity:.32}.crumb{font:11px/1.6 var(--mono);color:var(--muted);text-decoration:none}.crumb:hover{color:var(--accent)}.hero{padding:38px 0 25px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}.eyebrow{color:var(--accent);font:11px var(--mono);letter-spacing:.11em;text-transform:uppercase;margin:0 0 10px;display:flex;align-items:center;gap:8px}.eyebrow:before{content:"";height:8px;width:8px;background:var(--accent);border-radius:50%;box-shadow:0 0 10px #d6fc7250}h1{font-size:clamp(33px,5vw,53px);letter-spacing:-.055em;line-height:1.03;margin:0}h1 em{color:var(--accent);font-style:normal}h2{font-size:20px;line-height:1.3;margin:0;letter-spacing:-.035em}h3{margin:0;font-size:16px}.subtitle{color:var(--muted);margin:10px 0 0;max-width:580px;font-size:14px}.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:43px;border:1px solid #4b5b4c;border-radius:6px;background:transparent;color:var(--text);padding:9px 14px;font-size:13px;font-weight:650;white-space:normal}.btn:hover:not(:disabled){background:#28362a;border-color:var(--accent)}.btn.primary{background:var(--accent);border-color:var(--accent);color:#18220f}.btn.primary:hover:not(:disabled){background:#e6ffa3}.btn.small{font-size:12px;min-height:36px;padding:7px 11px}.btn.icon{padding:5px;min-width:32px;min-height:35px;font-size:18px}.layout{display:grid;grid-template-columns:minmax(0,1.23fr) minmax(0,1fr);gap:18px;align-items:start}.card{background:var(--surface);border:1px solid var(--line);border-radius:13px;overflow:hidden}.editor section{padding:20px;border-bottom:1px solid var(--line)}.editor section:last-child{border:0}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 15px}.section-number{font:11px var(--mono);color:var(--teal);padding-right:9px}.hint{font-size:12px;color:var(--muted);margin:5px 0 0}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field.full{grid-column:1/-1}label{display:block;color:var(--muted);font-size:12px;font-weight:650;margin-bottom:5px}input,select,textarea{width:100%;min-width:0;padding:9px 10px;color:var(--text);background:#111714;border:1px solid #425146;border-radius:6px;font-size:13px;min-height:40px}input::placeholder,textarea::placeholder{color:#819287}input:invalid,textarea:invalid,[aria-invalid="true"]{border-color:#f4a78e}.field small{display:block;color:var(--dim);font-size:11px;margin-top:4px}textarea{resize:vertical;min-height:65px}.line-list{display:grid;gap:9px}.line-item{border:1px solid #354337;border-radius:8px;padding:11px;background:#1b241d;min-width:0}.line-top{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}.line-numbers{display:grid;grid-template-columns:minmax(100px,1fr) minmax(68px,.8fr) minmax(85px,1fr) minmax(85px,1fr);gap:8px;align-items:end;margin-top:9px}.line-total{font:650 14px var(--mono);color:var(--accent);display:flex;align-items:center;justify-content:flex-end;min-height:40px;padding-right:4px;overflow-wrap:anywhere}.line-amount label{text-align:right}.quote-side{position:sticky;top:15px}.preview-head{padding:15px 17px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.live{color:var(--teal);font:10px var(--mono);display:flex;align-items:center;gap:6px}.live:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--teal)}.paper-wrap{padding:0 13px 13px}.paper{background:#f4f4ec;color:#203022;padding:28px 24px;min-height:510px;border-radius:5px;box-shadow:0 5px 30px #0003;overflow-wrap:anywhere}.paper-top{display:flex;justify-content:space-between;align-items:start;gap:20px;border-bottom:2px solid #334a33;padding-bottom:16px}.paper-brand{font-size:21px;line-height:1.2;letter-spacing:-.04em;font-weight:800;max-width:60%}.paper-kicker{font:11px/1.3 var(--mono);color:#467343;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}.paper-id{text-align:right;font-size:13px;color:#405246}.paper-id strong{display:block;font:700 15px var(--mono);color:#253927}.paper-meta{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:19px 0 17px;font-size:13px;line-height:1.55}.paper-meta strong{display:block;font-weight:750;color:#253927}.paper-label{font:10px var(--mono);color:#627c66;font-weight:600;letter-spacing:.05em;margin-bottom:4px}.paper .job-name{font-size:19px;font-weight:750;margin:0 0 8px;letter-spacing:-.03em}.paper-table{border-collapse:collapse;width:100%;font-size:11px;table-layout:auto}.paper-table th{border-bottom:1px solid #9cae9f;color:#4f6851;font-size:10px;text-align:left;padding:8px 0}.paper-table td{padding:10px 2px 10px 0;border-bottom:1px solid #d4dbd0;vertical-align:top}.paper-table th:not(:first-child),.paper-table td:not(:first-child){text-align:right}.paper-table td:first-child{width:43%}.paper-table .row-unit{display:block;color:#627765;font-size:10px}.paper-table td.num{white-space:nowrap;font-variant-numeric:tabular-nums}.calc{margin:20px 0 0 auto;width:min(100%,260px);font-size:13px}.calc-row{display:flex;justify-content:space-between;gap:10px;margin:7px 0;color:#425849}.calc-total{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid #b4c79b;background:#e5eed4;border-radius:4px;margin-top:9px;color:#24381d;font-weight:750;flex-wrap:wrap}.calc-total output{font-size:23px;letter-spacing:-.04em}.paper-note{font-size:11px;color:#536958;margin:20px 0 0;padding-top:12px;border-top:1px solid #cbd6c8;white-space:pre-wrap}.paper-draft{display:none;font-size:11px;color:#9c3b25;background:#ffe4d8;border:1px solid #d58d7b;padding:8px;margin-bottom:10px}.paper-draft.visible{display:block}.info-note{font-size:12px;color:var(--muted);line-height:1.6;padding:13px 17px;border-top:1px solid var(--line)}.status{margin:10px 0 0;font-size:12px;color:var(--teal);min-height:1.3em}.error{color:var(--red);font-size:13px;background:#35241f;border:1px solid #76473b;padding:11px;border-radius:6px;margin:0 0 15px}.error[hidden]{display:none}.footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--dim);font:11px/1.65 var(--mono);padding:20px 0 30px}.footer a{color:var(--muted)}.footer a:hover{color:var(--accent)}
+@media(max-width:1000px){.layout{grid-template-columns:1fr 0.9fr}.shell{width:calc(100% - 30px)}.editor section{padding:15px}.line-numbers{grid-template-columns:1fr 1fr}.line-amount label{text-align:left}.line-total{justify-content:flex-start}.paper{padding:22px 17px}.paper-table{font-size:10px}.paper-table td:first-child{width:40%}}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.quote-side{position:static}.hero{padding:26px 0 19px}.paper{min-height:0}.line-numbers{grid-template-columns:repeat(4,minmax(0,1fr))}.line-total{justify-content:flex-end;font-size:12px}.line-amount label{text-align:right}.line-numbers label{font-size:11px}.paper-wrap{padding:0 10px 10px}.paper table{font-size:11px}}
+@media(max-width:480px){.shell{width:calc(100% - 24px)}.hero .actions{width:100%}.btn{font-size:12px}.fields{grid-template-columns:1fr}.line-numbers{grid-template-columns:1fr 1fr}.line-total{justify-content:flex-start}.line-amount label{text-align:left}.paper{padding:18px 11px}.paper-top{gap:9px}.paper-brand{font-size:18px}.paper-meta{gap:9px;font-size:12px}.paper-table td.num{white-space:normal}.paper-table{font-size:10px}.paper-table th{font-size:9px}.paper-table td:first-child{width:auto}}
+@page{size:auto;margin:14mm}
+@media print{html{color-scheme:light}body{background:#fff!important;color:#111!important;font-size:12px} .topbar,.hero,.editor,.preview-head,.info-note,.footer,.status,.screen-only{display:none!important} .shell,.layout,.quote-side,.paper-wrap,.paper{display:block!important;width:100%!important;max-width:none!important;margin:0!important;position:static!important;border:0!important;background:white!important;box-shadow:none!important;border-radius:0!important;padding:0!important;min-height:0!important}.paper{color:#182318!important}.paper-table{font-size:11px}.paper-table thead{display:table-header-group}.paper-table tr{break-inside:avoid}.paper-meta,.paper-top,.calc{break-inside:avoid}.calc-total{-webkit-print-color-adjust:exact;print-color-adjust:exact}.paper-draft{display:none}.paper-draft.visible{display:block}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="shell"><a class="brand" href="../../index.html" aria-label="SCRF portfolio"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>SCRF<span>.</span></a><a class="crumb" href="../../index.html#industry">← INDUSTRY LAB / FIELD SERVICES</a><span class="crumb">DEMO · 01</span></div></header>
+<main class="shell">
+<div class="hero"><div><p class="eyebrow">Field service operations / Estimate builder</p><h1>Field<em>Quote.</em></h1><p class="subtitle">Build an estimate from labor, materials and services. Change the numbers on the left and see a client-ready quote update instantly.</p></div><div class="actions"><button type="button" class="btn" id="sample">↻ Load example</button><button type="button" class="btn" id="clear">＋ Blank quote</button><button type="button" class="btn primary" id="print">↓ Print / save PDF</button></div></div>
+<div class="layout">
+<div class="card editor">
+<section><div class="section-head"><div><h2><span class="section-number">01</span>Job details</h2><p class="hint">Editable sender, client and quote information.</p></div><span class="crumb">USD</span></div><div class="fields">
+<div class="field"><label for="company">Service business</label><input id="company" maxlength="100" autocomplete="off" placeholder="Example Field Services"></div>
+<div class="field"><label for="client">Customer</label><input id="client" maxlength="100" autocomplete="off" placeholder="Sample customer"></div>
+<div class="field full"><label for="job">Job / property description</label><input id="job" maxlength="120" placeholder="Front yard cleanup"></div>
+<div class="field"><label for="quoteId">Quote reference</label><input id="quoteId" maxlength="40" placeholder="FQ-001"></div>
+<div class="field"><label for="issueDate">Issued date</label><input id="issueDate" type="date" required></div>
+<div class="field full"><label for="site">Service location (optional)</label><input id="site" maxlength="160" placeholder="Example property"></div>
+</div></section>
+<section><div class="section-head"><div><h2><span class="section-number">02</span>Scope and prices</h2><p class="hint">Quantity × unit rate. Add labor, material or flat fees.</p></div><button type="button" id="add" class="btn small">＋ Add item</button></div><div id="errors" class="error" role="alert" hidden></div><div id="lines" class="line-list"></div></section>
+<section><div class="section-head"><div><h2><span class="section-number">03</span>Quote settings</h2><p class="hint">Use a user-specified tax percentage on the subtotal.</p></div></div><div class="fields">
+<div class="field"><label for="tax">Tax rate (%)</label><input id="tax" type="number" inputmode="decimal" min="0" max="100" step="0.01" placeholder="0.00" required><small>Enter 0 for no tax. Not a tax lookup.</small></div>
+<div class="field"><label for="validDays">Valid for (days)</label><input id="validDays" type="number" min="1" max="365" step="1" required></div>
+<div class="field full"><label for="notes">Scope / terms (optional)</label><textarea id="notes" maxlength="800" rows="3" placeholder="Describe exclusions, schedule, and terms."></textarea></div>
+</div></section>
+</div>
+<aside class="quote-side card" aria-labelledby="preview-title"><div class="preview-head"><h2 id="preview-title">Live quote</h2><span class="live">UPDATES AS YOU EDIT</span></div><div class="paper-wrap">
+<article class="paper" id="paper" aria-label="Printable quote">
+<div class="paper-draft" id="paperDraft">Draft — correct missing or invalid details before sending.</div>
+<div class="paper-top"><div class="paper-brand" id="pCompany"></div><div class="paper-id"><div class="paper-kicker">ESTIMATE</div><strong id="pRef"></strong><span id="pIssued"></span></div></div>
+<div class="paper-meta"><div><div class="paper-label">PREPARED FOR</div><strong id="pClient"></strong><div id="pSite"></div></div><div><div class="paper-label">VALIDITY</div><strong id="pValidity"></strong><div>Estimated work / USD</div></div></div>
+<div class="paper-label">PROJECT SCOPE</div><div class="job-name" id="pJob"></div>
+<table class="paper-table"><thead><tr><th>Work item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody id="pRows"></tbody></table>
+<div class="calc"><div class="calc-row"><span>Subtotal</span><span id="pSubtotal"></span></div><div class="calc-row"><span id="pTaxLabel">Tax</span><span id="pTax"></span></div><div class="calc-total"><span>Quote total</span><output id="pTotal" aria-label="Quote total"></output></div></div>
+<p class="paper-note" id="pNotes"></p>
+</article>
+</div><div class="info-note">Local demo: no customer data is sent to a server. Example data is fictional; replace it only with data you're permitted to use. Download via the browser's Save as PDF option.</div></aside>
+</div>
+<p class="status" id="status" role="status" aria-live="polite"></p><footer class="footer"><span>FIELDQUOTE · LOCAL WORKFLOW / CONFIGURABLE PRICING</span><a href="../../index.html">← Back to SCRF portfolio</a></footer>
+</main>
+<script>
+"use strict";
+const storageKey = "scrf.fieldquote.v1";
+const $ = id => document.getElementById(id);
+const fields = ["company","client","job","quoteId","issueDate","site","tax","validDays","notes"];
+const units = ["hour","item","sq ft","linear ft","load","flat fee"];
+const currency = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
+const usd = cents => currency.format(cents/100);
+const maxItems=100;
+// Convert decimal strings into integer hundredths. No binary floating point multiplication.
+function scaled(str, cap) {
+  const s=String(str).trim();
+  if(!/^(?:\d{1,8}(?:\.\d{0,2})?|\.\d{1,2})$/.test(s)) return null;
+  const [whole,frac=""]=s.split(".");
+  const n=Number(whole||"0")*100+Number(frac.padEnd(2,"0"));
+  return Number.isSafeInteger(n)&&n>=0&&n<=cap? n:null;
+}
+function roundedProduct(a,b,divisor) {
+  const product=BigInt(a)*BigInt(b), d=BigInt(divisor);
+  return Number((product+d/2n)/d);
+}
+function calculate(items,taxValue){
+  let total=0, valid=true;
+  const amounts=items.map(item=>{
+    const q=scaled(item.qty,1000000), r=scaled(item.rate,99999999);
+    if(q===null||r===null||q<=0){valid=false;return null;}
+    const cost=roundedProduct(q,r,100);
+    total+=cost;
+    return cost;
+  });
+  const taxRate=scaled(taxValue,10000);
+  if(taxRate===null) valid=false;
+  const tax=taxRate===null?null:roundedProduct(total,taxRate,10000);
+  return {amounts,subtotal:total,tax,total:tax===null?null:total+tax,taxRate,valid};
+}
+const dateToday=()=>{
+  const d=new Date();
+  return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+};
+const emptyItem=()=>({description:"",unit:"hour",qty:"1",rate:"0.00"});
+const blank=()=>({company:"",client:"",job:"",quoteId:"FQ-001",issueDate:dateToday(),site:"",tax:"0",validDays:"30",notes:"",items:[emptyItem()]});
+const example=()=>({company:"Greenline Field Services",client:"Morgan Ellis (example)",job:"Spring garden cleanup & mulch",quoteId:"FQ-2401",issueDate:dateToday(),site:"123 Sample Lane · Fictional site",tax:"8.00",validDays:"30",notes:"Includes cleanup and removal of green waste. Additional work requires customer approval. Sample pricing and tax rate are illustrative only.",items:[
+  {description:"Garden bed cleanup",unit:"hour",qty:"3.50",rate:"55.00"},
+  {description:"Hardwood mulch",unit:"load",qty:"2",rate:"72.50"},
+  {description:"Planting labor",unit:"hour",qty:"2",rate:"55.00"},
+  {description:"Haul away green waste",unit:"flat fee",qty:"1",rate:"45.00"}]});
+function load(){
+  try{
+    const data=JSON.parse(localStorage.getItem(storageKey)||"null");
+    if(data&&fields.every(k=>typeof data[k]==="string")&&Array.isArray(data.items)&&data.items.length>0&&data.items.length<=maxItems&&data.items.every(i=>i&&typeof i.description==="string"&&units.includes(i.unit)&&typeof i.qty==="string"&&typeof i.rate==="string"))return data;
+  }catch{}
+  return example();
+}
+let state=load();
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(state));return true;}catch{return false;}}
+function status(text){$("status").textContent=text;}
+function persist(){const saved=save();status(saved?"Draft saved on this browser.":"Local storage is unavailable; this draft will not survive reload.");}
+function setText(id,t){$(id).textContent=t;}
+function numericText(value){return value===null?"—":usd(value);}
+function showFieldError(el,invalid){el.setAttribute("aria-invalid",String(invalid));}
+function humanDate(value){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return "—";
+  const d=new Date(value+"T00:00:00");if(Number.isNaN(d.valueOf()))return "—";
+  return new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"numeric"}).format(d);
+}
+function renderPreview(){
+  const result=calculate(state.items,state.tax);
+  const validDays=/^\d{1,3}$/.test(state.validDays)&&Number(state.validDays)>=1&&Number(state.validDays)<=365;
+  const issued=humanDate(state.issueDate);
+  const incomplete=state.items.some(i=>!i.description.trim())||!state.company.trim()||!state.client.trim()||!state.job.trim()||!state.quoteId.trim()||issued==="—"||!validDays;
+  const errors=[];
+  if(!result.valid)errors.push("Enter positive quantities, unit rates from $0 to $999,999.99, and tax from 0 to 100, with at most two decimal places.");
+  if(incomplete)errors.push("Enter all required details and a description for each work item. Validity must be 1–365 days.");
+  $("errors").hidden=!errors.length;
+  $("errors").textContent=errors.join(" ");
+  $("print").disabled=errors.length>0;
+  $("paperDraft").classList.toggle("visible",errors.length>0);
+  for(const id of ["company","client","job","quoteId"])showFieldError($(id),!state[id].trim());
+  showFieldError($("issueDate"),issued==="—");
+  showFieldError($("validDays"),!validDays);
+  showFieldError($("tax"),result.taxRate===null);
+  state.items.forEach((item,i)=>{
+    const row=$("lines").children[i];
+    if(row){
+      showFieldError(row.querySelector("[data-field=description]"),!item.description.trim());
+      const q=scaled(item.qty,1000000);
+      showFieldError(row.querySelector("[data-field=qty]"),q===null||q===0);
+      showFieldError(row.querySelector("[data-field=rate]"),scaled(item.rate,99999999)===null);
+      row.querySelector(".line-total").textContent=numericText(result.amounts[i]);
+    }
+  });
+  setText("pCompany",state.company.trim()||"Your business");
+  setText("pRef",state.quoteId.trim()||"—");
+  setText("pIssued",issued);
+  setText("pClient",state.client.trim()||"Customer name");
+  setText("pSite",state.site.trim());
+  setText("pValidity",validDays?state.validDays+" days":"—");
+  setText("pJob",state.job.trim()||"Untitled project");
+  const fragment=document.createDocumentFragment();
+  state.items.forEach((item,i)=>{
+    const tr=document.createElement("tr");
+    const td=document.createElement("td");
+    td.append(document.createTextNode(item.description.trim()||"Work item"));
+    const unit=document.createElement("span");unit.className="row-unit";unit.textContent=item.unit;td.append(unit);tr.append(td);
+    const r=scaled(item.rate,99999999);
+    const q=scaled(item.qty,1000000);
+    [q===null||q===0?"—":String(q/100),numericText(r),numericText(result.amounts[i])].forEach(t=>{const c=document.createElement("td");c.className="num";c.textContent=t;tr.append(c);});
+    fragment.append(tr);
+  });
+  $("pRows").replaceChildren(fragment);
+  setText("pSubtotal",result.valid?usd(result.subtotal):"—");
+  setText("pTaxLabel",result.taxRate===null?"Tax":`Tax (${result.taxRate/100}%)`);
+  setText("pTax",result.valid?numericText(result.tax):"—");
+  setText("pTotal",result.valid?numericText(result.total):"—");
+  setText("pNotes",state.notes.trim()||"Estimate subject to acceptance. Final scope and payment terms to be confirmed.");
+}
+function renderRows(){
+  $("lines").replaceChildren();
+  state.items.forEach((item,i)=>{
+    const row=document.createElement("div");row.className="line-item";
+    row.innerHTML=`<div class="line-top"><div><label for="desc-${i}">Item ${i+1} — description</label><input id="desc-${i}" data-field="description" maxlength="160" placeholder="e.g. Garden cleanup"></div><button type="button" class="btn icon" aria-label="Remove item ${i+1}">×</button></div><div class="line-numbers"><div><label for="unit-${i}">Unit</label><select id="unit-${i}" data-field="unit"></select></div><div><label for="qty-${i}">Quantity</label><input id="qty-${i}" data-field="qty" type="number" inputmode="decimal" step="0.01" min="0.01" max="10000"></div><div><label for="rate-${i}">Rate ($)</label><input id="rate-${i}" data-field="rate" type="number" inputmode="decimal" step="0.01" min="0" max="999999.99"></div><div class="line-amount"><label>Total</label><output class="line-total" aria-label="Item ${i+1} total"></output></div></div>`;
+    const select=row.querySelector("select");
+    units.forEach(u=>{const o=document.createElement("option");o.value=u;o.textContent=u;select.append(o);});
+    row.querySelectorAll("[data-field]").forEach(el=>{el.value=item[el.dataset.field];el.addEventListener("input",()=>{item[el.dataset.field]=el.value;renderPreview();persist();});});
+    const remove=row.querySelector("button");remove.disabled=state.items.length===1;remove.addEventListener("click",()=>{state.items.splice(i,1);renderRows();renderPreview();persist();const target=$("lines").children[Math.min(i,state.items.length-1)];target?.querySelector("input")?.focus();});
+    $("lines").append(row);
+  });
+  $("add").disabled=state.items.length>=maxItems;
+}
+function render(){fields.forEach(k=>{ $(k).value=state[k];});renderRows();renderPreview();}
+function replaceDraft(data){state=data;render();persist();}
+fields.forEach(k=>{$(k).addEventListener("input",()=>{state[k]=$(k).value;renderPreview();persist();});});
+$("add").addEventListener("click",()=>{if(state.items.length>=maxItems)return;state.items.push(emptyItem());renderRows();renderPreview();persist();$("lines").lastChild.querySelector("input").focus();});
+$("sample").addEventListener("click",()=>{if(confirm("Replace the current draft with the fictional sample quote?")) replaceDraft(example());});
+$("clear").addEventListener("click",()=>{if(confirm("Clear this draft and start a blank quote?")) replaceDraft(blank());});
+$("print").addEventListener("click",()=>{renderPreview();if(!$("print").disabled)window.print();});
+window.FieldQuote={scaled,roundedProduct,calculate,example,blank};
+render();status("Ready · fictional example or your locally saved draft.");
+</script>
+</body>
+</html>

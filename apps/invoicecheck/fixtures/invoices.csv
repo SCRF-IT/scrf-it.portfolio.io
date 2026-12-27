@@ -1,0 +1,8 @@
+invoice_id,customer,issue_date,due_date,amount
+INV-1001,Maple Studio,2026-11-10,2026-12-10,1250.00
+INV-1002,Northstar Print,2026-11-20,2026-12-20,840.00
+INV-1003,Juniper Design,2026-12-01,2027-01-01,450.00
+INV-1004,Oak Workshop,2026-11-29,2026-12-15,600.00
+INV-1005,Birch Supply,2026-12-05,2027-01-05,220.00
+INV-1006,Riverfront Studio,2026-12-02,2026-12-23,390.00
+INV-1006,Riverfront Studio,2026-12-02,2026-12-23,390.00

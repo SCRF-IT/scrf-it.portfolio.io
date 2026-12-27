@@ -1,0 +1,2 @@
+﻿ticket_id,subject,description,requestor,created_at,suggested_category,suggested_priority,category,priority,status,rule_reason,human_override
+"SD-1042","Multiple users report portal outage","The customer portal is down and unavailable for all users. Requests fail with HTTP 503.","Operations desk","2027-01-08 08:10","Availability","P1","Bug","P2","Escalated","Routing: service unavailable or outage signal. Urgency: availability issue with widespread impact.","yes"

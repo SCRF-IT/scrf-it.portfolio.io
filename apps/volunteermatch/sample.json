@@ -1,0 +1,107 @@
+{
+  "volunteers": [
+    {
+      "id": "v1",
+      "name": "Avery R.",
+      "skills": [
+        "Intake",
+        "Packing"
+      ],
+      "date": "2027-01-09",
+      "start": "08:00",
+      "end": "13:00"
+    },
+    {
+      "id": "v2",
+      "name": "Jordan K.",
+      "skills": [
+        "Packing",
+        "Driving"
+      ],
+      "date": "2027-01-09",
+      "start": "09:00",
+      "end": "16:00"
+    },
+    {
+      "id": "v3",
+      "name": "Morgan L.",
+      "skills": [
+        "Food service",
+        "Intake"
+      ],
+      "date": "2027-01-09",
+      "start": "08:00",
+      "end": "15:00"
+    },
+    {
+      "id": "v4",
+      "name": "Sam T.",
+      "skills": [
+        "Admin",
+        "Packing"
+      ],
+      "date": "2027-01-09",
+      "start": "10:00",
+      "end": "16:00"
+    },
+    {
+      "id": "v5",
+      "name": "Cameron V.",
+      "skills": [
+        "Driving",
+        "Intake"
+      ],
+      "date": "2027-01-09",
+      "start": "12:00",
+      "end": "16:00"
+    }
+  ],
+  "shifts": [
+    {
+      "id": "s1",
+      "title": "Donation intake",
+      "date": "2027-01-09",
+      "start": "09:00",
+      "end": "11:00",
+      "skill": "Intake",
+      "slots": 2
+    },
+    {
+      "id": "s2",
+      "title": "Sort & pack kits",
+      "date": "2027-01-09",
+      "start": "10:00",
+      "end": "12:30",
+      "skill": "Packing",
+      "slots": 2
+    },
+    {
+      "id": "s3",
+      "title": "Lunch station",
+      "date": "2027-01-09",
+      "start": "12:00",
+      "end": "14:00",
+      "skill": "Food service",
+      "slots": 1
+    },
+    {
+      "id": "s4",
+      "title": "Community delivery",
+      "date": "2027-01-09",
+      "start": "13:00",
+      "end": "15:00",
+      "skill": "Driving",
+      "slots": 2
+    },
+    {
+      "id": "s5",
+      "title": "Welcome & safety",
+      "date": "2027-01-09",
+      "start": "09:00",
+      "end": "10:00",
+      "skill": "First aid",
+      "slots": 1
+    }
+  ],
+  "assignments": {}
+}

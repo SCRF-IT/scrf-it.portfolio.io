@@ -1,0 +1,3 @@
+PASS integer cent rounding, quantities, zero-rate and tax bounds.
+PASS live editing, tax, persistence, invalid-input gating, add/remove, blank/example, print action and generated PDF.
+PASS responsive widths 1440, 1024, 760, 390, 360 and 320; no JS errors.

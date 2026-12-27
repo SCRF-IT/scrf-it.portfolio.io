@@ -1,0 +1,38 @@
+PASS file: 11 actual app screenshots loaded and decoded.
+PASS file 1440×1000: all cards, category filters, accessible state, anchors, no horizontal overflow.
+PASS file 1024×900: all cards, category filters, accessible state, anchors, no horizontal overflow.
+PASS file 768×1000: all cards, category filters, accessible state, anchors, no horizontal overflow.
+PASS file 390×844: all cards, category filters, accessible state, anchors, no horizontal overflow.
+PASS file 360×800: all cards, category filters, accessible state, anchors, no horizontal overflow.
+PASS file 320×640: all cards, category filters, accessible state, anchors, no horizontal overflow.
+PASS file FieldQuote: card launches working entrypoint, no unhandled error or mobile overflow, portfolio backlink works.
+PASS file TicketTriage: card launches working entrypoint, no unhandled error or mobile overflow, portfolio backlink works.
+PASS file InvoiceCheck: card launches working entrypoint, no unhandled error or mobile overflow, portfolio backlink works.
+PASS file StockSignal: card launches working entrypoint, no unhandled error or mobile overflow, portfolio backlink works.
+PASS file StudySprint: card launches working entrypoint, no unhandled error or mobile overflow, portfolio backlink works.
+PASS file ClipKit: card launches working entrypoint, no unhandled error or mobile overflow, portfolio backlink works.
+PASS file QualityLog: card launches working entrypoint, no unhandled error or mobile overflow, portfolio backlink works.
+PASS file ClinicFlow: card launches working entrypoint, no unhandled error or mobile overflow, portfolio backlink works.
+PASS file VolunteerMatch: card launches working entrypoint, no unhandled error or mobile overflow, portfolio backlink works.
+PASS file PropertyCompare: card launches working entrypoint, no unhandled error or mobile overflow, portfolio backlink works.
+PASS file ShiftBoard: card launches working entrypoint, no unhandled error or mobile overflow, portfolio backlink works.
+PASS file JavaScript disabled: all 11 cards remain visible, 11 verified demo links accessible.
+PASS HTTP: 11 actual app screenshots loaded and decoded.
+PASS HTTP 1440×1000: all cards, category filters, accessible state, anchors, no horizontal overflow.
+PASS HTTP 1024×900: all cards, category filters, accessible state, anchors, no horizontal overflow.
+PASS HTTP 768×1000: all cards, category filters, accessible state, anchors, no horizontal overflow.
+PASS HTTP 390×844: all cards, category filters, accessible state, anchors, no horizontal overflow.
+PASS HTTP 360×800: all cards, category filters, accessible state, anchors, no horizontal overflow.
+PASS HTTP 320×640: all cards, category filters, accessible state, anchors, no horizontal overflow.
+PASS HTTP FieldQuote: card launches working entrypoint, no unhandled error or mobile overflow, portfolio backlink works.
+PASS HTTP TicketTriage: card launches working entrypoint, no unhandled error or mobile overflow, portfolio backlink works.
+PASS HTTP InvoiceCheck: card launches working entrypoint, no unhandled error or mobile overflow, portfolio backlink works.
+PASS HTTP StockSignal: card launches working entrypoint, no unhandled error or mobile overflow, portfolio backlink works.
+PASS HTTP StudySprint: card launches working entrypoint, no unhandled error or mobile overflow, portfolio backlink works.
+PASS HTTP ClipKit: card launches working entrypoint, no unhandled error or mobile overflow, portfolio backlink works.
+PASS HTTP QualityLog: card launches working entrypoint, no unhandled error or mobile overflow, portfolio backlink works.
+PASS HTTP ClinicFlow: card launches working entrypoint, no unhandled error or mobile overflow, portfolio backlink works.
+PASS HTTP VolunteerMatch: card launches working entrypoint, no unhandled error or mobile overflow, portfolio backlink works.
+PASS HTTP PropertyCompare: card launches working entrypoint, no unhandled error or mobile overflow, portfolio backlink works.
+PASS HTTP ShiftBoard: card launches working entrypoint, no unhandled error or mobile overflow, portfolio backlink works.
+PASS HTTP JavaScript disabled: all 11 cards remain visible, 11 verified demo links accessible.
