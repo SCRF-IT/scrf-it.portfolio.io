@@ -1,4 +1,4 @@
-"""TicketTriage rule and UI regression tests. Run: python test_tickettriage.py"""
+"""TaskTrace rule and UI regression tests. Run: python test_tickettriage.py"""
 import csv
 import os
 from pathlib import Path
@@ -29,14 +29,14 @@ with sync_playwright() as p:
         "SD-1048":("Bug","P3"),"SD-1049":("General","P4"),
         "SD-1050":("Bug","P3"),"SD-1051":("Access","P4"),
     }
-    actual=page.evaluate("() => Object.fromEntries(TicketTriage.sampleTickets().map(t=>[t.ticket_id,[t.category,t.priority]]))")
+    actual=page.evaluate("() => Object.fromEntries(TaskTrace.sampleTickets().map(t=>[t.ticket_id,[t.category,t.priority]]))")
     assert actual=={k:list(v) for k,v in expected.items()},actual
     test_csv='\ufeffticket_id,subject,description\r\n"A1","Quoted, subject","A multiline\nfield with ""quotes"""\r\n'
-    result=page.evaluate("(raw)=>TicketTriage.parseTicketCSV(raw)",test_csv)
+    result=page.evaluate("(raw)=>TaskTrace.parseTicketCSV(raw)",test_csv)
     assert result[0]["subject"]=="Quoted, subject" and result[0]["description"]=='A multiline\nfield with "quotes"'
     for invalid in ('id,subject\n1,test','ticket_id,subject,description\na,hello','ticket_id,subject,description\na,"broken,desc','ticket_id,subject,description\na,s,d\nA,s,d'):
-        assert page.evaluate("(raw)=>{try{TicketTriage.parseTicketCSV(raw);return false}catch(e){return true}}",invalid)
-    formula_export=page.evaluate("""()=>TicketTriage.makeExport([TicketTriage.makeTicket({ticket_id:"A1",subject:"=SUM(A1)",description:"x",requestor:"",created_at:""})])""")
+        assert page.evaluate("(raw)=>{try{TaskTrace.parseTicketCSV(raw);return false}catch(e){return true}}",invalid)
+    formula_export=page.evaluate("""()=>TaskTrace.makeExport([TaskTrace.makeTicket({ticket_id:"A1",subject:"=SUM(A1)",description:"x",requestor:"",created_at:""})])""")
     assert "\"'=SUM(A1)\"" in formula_export
     print("PASS sample rule outcomes (10/10); quoted multiline CSV, BOM, malformed/missing headers, duplicate IDs, formula-safe export.")
     page.locator('[data-quick="P1"]').click()
@@ -86,7 +86,7 @@ with sync_playwright() as p:
     assert page.locator("#rows tr").count()==10
     with page.expect_download() as sample_download:
         page.locator("#downloadSample").click()
-    assert sample_download.value.suggested_filename=="tickettriage-example.csv"
+    assert sample_download.value.suggested_filename=="tasktrace-example.csv"
     print("PASS invalid import preserves queue; valid example CSV import/reset; empty filter and example download.")
     for width in (1440,1024,760,390,360,320):
         page.set_viewport_size({"width":width,"height":844})

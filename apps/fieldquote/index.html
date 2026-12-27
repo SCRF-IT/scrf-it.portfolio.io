@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FieldQuote · SCRF Industry Lab</title>
+<title>RateRift · SCRF Industry Lab</title>
 <meta name="description" content="A browser-based field service quote builder with editable line items, configurable tax and instant printable estimates.">
 <meta name="theme-color" content="#111514">
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
@@ -16,12 +16,39 @@
 @media(max-width:480px){.shell{width:calc(100% - 24px)}.hero .actions{width:100%}.btn{font-size:12px}.fields{grid-template-columns:1fr}.line-numbers{grid-template-columns:1fr 1fr}.line-total{justify-content:flex-start}.line-amount label{text-align:left}.paper{padding:18px 11px}.paper-top{gap:9px}.paper-brand{font-size:18px}.paper-meta{gap:9px;font-size:12px}.paper-table td.num{white-space:normal}.paper-table{font-size:10px}.paper-table th{font-size:9px}.paper-table td:first-child{width:auto}}
 @page{size:auto;margin:14mm}
 @media print{html{color-scheme:light}body{background:#fff!important;color:#111!important;font-size:12px} .topbar,.hero,.editor,.preview-head,.info-note,.footer,.status,.screen-only{display:none!important} .shell,.layout,.quote-side,.paper-wrap,.paper{display:block!important;width:100%!important;max-width:none!important;margin:0!important;position:static!important;border:0!important;background:white!important;box-shadow:none!important;border-radius:0!important;padding:0!important;min-height:0!important}.paper{color:#182318!important}.paper-table{font-size:11px}.paper-table thead{display:table-header-group}.paper-table tr{break-inside:avoid}.paper-meta,.paper-top,.calc{break-inside:avoid}.calc-total{-webkit-print-color-adjust:exact;print-color-adjust:exact}.paper-draft{display:none}.paper-draft.visible{display:block}}
+
+/* Shared SCRF free-core walkthrough; no JavaScript or dependencies. */
+.scrf-start{border:1px solid #405347;background:#17231c;color:#edf5ef;border-radius:12px;margin:0 0 22px;overflow:hidden;font:inherit;line-height:1.5}
+.scrf-start summary{display:flex;gap:12px;align-items:center;flex-wrap:wrap;cursor:pointer;padding:13px 16px;color:#eaf2eb;font-weight:700;list-style:none;outline-offset:-4px}
+.scrf-start summary::-webkit-details-marker{display:none}.scrf-start summary::before{content:"+";font-size:19px;color:#cafa70}.scrf-start[open] summary::before{content:"−"}
+.scrf-start summary:focus-visible{outline:2px solid #cafa70}
+.scrf-free{border:1px solid #668b4a;border-radius:4px;padding:3px 7px;color:#d1fc88;background:#233821;font:700 10px/1.4 ui-monospace,monospace;letter-spacing:.08em}
+.scrf-guide-hint{margin-left:auto;color:#a9bdac;font-size:12px;font-weight:500}
+.scrf-guide-body{border-top:1px solid #405347;padding:16px 20px 18px;color:#c0ccc3}.scrf-guide-body strong{color:#edf5ef}.scrf-guide-body p{margin:8px 0}.scrf-guide-lead{color:#d3e5d8}.scrf-guide-body ol{padding-left:22px;margin:12px 0}.scrf-guide-body li{padding:4px 0}
+.scrf-guide-upgrade{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#203326;border:1px solid #48634a;border-radius:8px;padding:13px 14px;margin:14px 0 6px}.scrf-guide-upgrade>div{flex:1;min-width:200px}.scrf-guide-upgrade p{font-size:13px;margin:4px 0}
+.scrf-guide-link{display:inline-block;background:#cafa70;color:#111a11!important;font-weight:800;padding:10px 14px;text-decoration:none!important;border-radius:7px;white-space:normal}.scrf-guide-link:hover{background:#e0ffaf}
+.scrf-guide-fineprint{font-size:12px;color:#a9bdac}.scrf-guide-fineprint a{color:#cafa70}.scrf-start a:focus-visible{outline:2px solid #cafa70;outline-offset:3px}
+@media(max-width:520px){.scrf-start summary{gap:8px;padding:10px 12px}.scrf-guide-hint{margin-left:0}.scrf-guide-body{padding:12px}.scrf-guide-upgrade>div{min-width:0}}
+@media print{.scrf-start{display:none!important}}
 </style>
 </head>
 <body>
 <header class="topbar"><div class="shell"><a class="brand" href="../../index.html" aria-label="SCRF portfolio"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>SCRF<span>.</span></a><a class="crumb" href="../../index.html#industry">← INDUSTRY LAB / FIELD SERVICES</a><span class="crumb">DEMO · 01</span></div></header>
 <main class="shell">
-<div class="hero"><div><p class="eyebrow">Field service operations / Estimate builder</p><h1>Field<em>Quote.</em></h1><p class="subtitle">Build an estimate from labor, materials and services. Change the numbers on the left and see a client-ready quote update instantly.</p></div><div class="actions"><button type="button" class="btn" id="sample">↻ Load example</button><button type="button" class="btn" id="clear">＋ Blank quote</button><button type="button" class="btn primary" id="print">↓ Print / save PDF</button></div></div>
+<div class="hero"><div><p class="eyebrow">Field service operations / Estimate builder</p><h1>Rate<em>Rift.</em></h1><p class="subtitle">Build an estimate from labor, materials and services. Change the numbers on the left and see a client-ready quote update instantly.</p></div><div class="actions"><button type="button" class="btn" id="sample">↻ Load example</button><button type="button" class="btn" id="clear">＋ Blank quote</button><button type="button" class="btn primary" id="print">↓ Print / save PDF</button></div></div>
+<details class="scrf-start">
+  <summary><span class="scrf-free">FREE CORE</span> Start here · Field service estimate builder <span class="scrf-guide-hint">4 quick steps</span></summary>
+  <div class="scrf-guide-body">
+    <p class="scrf-guide-lead">Try the built-in example first. No account, installation, API key or payment required.</p>
+    <ol><li>Start with the fictional garden-cleanup example; select Load example if necessary.</li><li>Enter your service business, customer placeholder and job details. Select Add item to enter labor and materials; edit quantity, unit and rate.</li><li>Set the quote validity and an appropriate tax rate (0% if not applicable). Review the live quote and verify every amount.</li><li>Select Print / save PDF and choose Save as PDF in your browser. Keep the file for your customer review.</li></ol>
+    <p><strong>What you should see:</strong> The sample shows a $492.50 subtotal and illustrative $39.40 tax, totaling $531.90. The printed estimate is your takeaway.</p>
+    <p><strong>Use responsibly:</strong> Use an anonymized example first. You supply the applicable tax rate; this is not a tax determination or invoicing system.</p>
+    <div class="scrf-guide-upgrade"><div><strong>Need a polished version for your business?</strong><p>Branded quote templates, reusable price books, customer records, approvals and invoice integrations. These are possible custom-build features, not part of the free tool.</p></div>
+      <a class="scrf-guide-link" href="https://github.com/SCRF-IT/scrf-it.portfolio.io/issues/new?title=RateRift%20custom%20build%20inquiry" target="_blank" rel="noopener noreferrer">Request a custom build ↗</a>
+    </div><p class="scrf-guide-fineprint">Feature requests on GitHub are public: describe the workflow, not private business, customer, employee or patient information. No payment is collected here. <a href="README.md">Detailed setup, CSV formats &amp; reviewer tests</a>.</p>
+  </div>
+</details>
+
 <div class="layout">
 <div class="card editor">
 <section><div class="section-head"><div><h2><span class="section-number">01</span>Job details</h2><p class="hint">Editable sender, client and quote information.</p></div><span class="crumb">USD</span></div><div class="fields">
@@ -51,7 +78,7 @@
 </article>
 </div><div class="info-note">Local demo: no customer data is sent to a server. Example data is fictional; replace it only with data you're permitted to use. Download via the browser's Save as PDF option.</div></aside>
 </div>
-<p class="status" id="status" role="status" aria-live="polite"></p><footer class="footer"><span>FIELDQUOTE · LOCAL WORKFLOW / CONFIGURABLE PRICING</span><a href="../../index.html">← Back to SCRF portfolio</a></footer>
+<p class="status" id="status" role="status" aria-live="polite"></p><footer class="footer"><span>RATERIFT · LOCAL WORKFLOW / CONFIGURABLE PRICING</span><a href="../../index.html">← Back to SCRF portfolio</a></footer>
 </main>
 <script>
 "use strict";
@@ -189,7 +216,7 @@ $("add").addEventListener("click",()=>{if(state.items.length>=maxItems)return;st
 $("sample").addEventListener("click",()=>{if(confirm("Replace the current draft with the fictional sample quote?")) replaceDraft(example());});
 $("clear").addEventListener("click",()=>{if(confirm("Clear this draft and start a blank quote?")) replaceDraft(blank());});
 $("print").addEventListener("click",()=>{renderPreview();if(!$("print").disabled)window.print();});
-window.FieldQuote={scaled,roundedProduct,calculate,example,blank};
+window.RateRift={scaled,roundedProduct,calculate,example,blank};
 render();status("Ready · fictional example or your locally saved draft.");
 </script>
 </body>

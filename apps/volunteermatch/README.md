@@ -1,4 +1,23 @@
-# VolunteerMatch
+# CrewCast
+
+> **Free core • Volunteer shift coverage.** No payment, account, installation, API key or server is needed to try the browser utility with its built-in example. Open `index.html`; open **Start here** inside the app for the quick walkthrough. The free scope remains available without a paid purchase.
+
+## Business quick start
+
+1. Select Reload sample data to explore the fictional roster and shifts. Add volunteer and Add shift can define a new scenario.
+2. Use Auto-match shifts to suggest assignments using availability, skill and overlap rules.
+3. Review every assignment and uncovered slot, then adjust assignments manually where the rules allow.
+4. Select Export report to download your assignment CSV. Review uncovered positions before sharing the schedule.
+
+**Expected example:** Five fictional volunteers cover seven of eight slots; a first-aid slot remains intentionally uncovered.
+
+**Data and scope:** Use fictional names or anonymous identifiers. No automatic messages, global optimization or shared roster service.
+
+## Custom version (optional, separately scoped)
+
+A polished paid build could add: Recurring or overnight shifts, group scheduling, optimized matching, volunteer portals and consent-based communications. These are customization ideas, not currently included or sold. [Request a custom build](https://github.com/SCRF-IT/scrf-it.portfolio.io/issues/new?title=CrewCast%20custom%20build%20inquiry). Feature requests are public, so describe the workflow without private records, passwords or contact details.
+
+## Technical notes and reviewer evidence
 
 A focused nonprofit scheduling demonstration for a volunteer coordinator. The app suggests skill- and availability-based shift assignments, identifies uncovered slots, and lets the coordinator deliberately adjust each assignment.
 

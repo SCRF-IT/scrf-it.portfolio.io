@@ -1,4 +1,23 @@
-# FieldQuote · SCRF Industry Lab
+# RateRift · SCRF Industry Lab
+
+> **Free core • Field service estimate builder.** No payment, account, installation, API key or server is needed to try the browser utility with its built-in example. Open `index.html`; open **Start here** inside the app for the quick walkthrough. The free scope remains available without a paid purchase.
+
+## Business quick start
+
+1. Start with the fictional garden-cleanup example; select Load example if necessary.
+2. Enter your service business, customer placeholder and job details. Select Add item to enter labor and materials; edit quantity, unit and rate.
+3. Set the quote validity and an appropriate tax rate (0% if not applicable). Review the live quote and verify every amount.
+4. Select Print / save PDF and choose Save as PDF in your browser. Keep the file for your customer review.
+
+**Expected example:** The sample shows a $492.50 subtotal and illustrative $39.40 tax, totaling $531.90. The printed estimate is your takeaway.
+
+**Data and scope:** Use an anonymized example first. You supply the applicable tax rate; this is not a tax determination or invoicing system.
+
+## Custom version (optional, separately scoped)
+
+A polished paid build could add: Branded quote templates, reusable price books, customer records, approvals and invoice integrations. These are customization ideas, not currently included or sold. [Request a custom build](https://github.com/SCRF-IT/scrf-it.portfolio.io/issues/new?title=RateRift%20custom%20build%20inquiry). Feature requests are public, so describe the workflow without private records, passwords or contact details.
+
+## Technical notes and reviewer evidence
 
 A small, browser-based quote builder for independent landscaping and field-service businesses. The first local demo is a fictional garden cleanup and mulch job. This is working demo software, not an invoicing, tax determination, accounting or production customer-record system.
 

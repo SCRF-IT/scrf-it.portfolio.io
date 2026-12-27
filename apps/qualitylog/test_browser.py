@@ -67,7 +67,7 @@ def run():
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
         page.screenshot(path=str(HERE / "screenshot-mobile.png"), full_page=True)
         browser.close()
-    print("PASS QualityLog: sample metrics, Pareto, input validation, filter/export, add/edit/remove, persistence, clear/reset, mobile, no page errors.")
+    print("PASS CheckChain: sample metrics, Pareto, input validation, filter/export, add/edit/remove, persistence, clear/reset, mobile, no page errors.")
 
 if __name__ == "__main__":
     run()

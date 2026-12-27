@@ -1,4 +1,23 @@
-# TicketTriage · SCRF Industry Lab
+# TaskTrace · SCRF Industry Lab
+
+> **Free core • Support ticket prioritization.** No payment, account, installation, API key or server is needed to try the browser utility with its built-in example. Open `index.html`; open **Start here** inside the app for the quick walkthrough. The free scope remains available without a paid purchase.
+
+## Business quick start
+
+1. Load sample to see ten fictional tickets. Alternatively, use Import CSV with ticket_id, subject and description (requestor and created_at are optional).
+2. Select a ticket to inspect the suggested category, priority and reason. Review the original description.
+3. Choose the correct category, priority and status; select Save decision or Escalate ticket. Escalation changes local status only.
+4. Filter the queue if needed and select Export filtered queue to save the visible rows as CSV.
+
+**Expected example:** The example starts with two P1, two P2, three P3 and three P4 tickets. The CSV includes rule suggestions and your final decisions.
+
+**Data and scope:** Remove customer, employee and incident-sensitive details from imported data. Rules are suggestions, not security detection.
+
+## Custom version (optional, separately scoped)
+
+A polished paid build could add: ITSM connectors, company-specific routing rules, SLA dashboards and human-approved notifications. These are customization ideas, not currently included or sold. [Request a custom build](https://github.com/SCRF-IT/scrf-it.portfolio.io/issues/new?title=TaskTrace%20custom%20build%20inquiry). Feature requests are public, so describe the workflow without private records, passwords or contact details.
+
+## Technical notes and reviewer evidence
 
 A compact browser workflow for service-desk intake: bring in a local CSV, propose deterministic routing and urgency, review the decision, then export a prioritized queue. Ten fictional sample tickets are built in. This is a working demo, **not** an incident detection system, production help desk, or AI classifier.
 

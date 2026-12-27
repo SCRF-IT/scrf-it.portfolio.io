@@ -1,4 +1,23 @@
-# PropertyCompare
+# SpaceScan
+
+> **Free core • Listing comparison with user-selected priorities.** No payment, account, installation, API key or server is needed to try the browser utility with its built-in example. Open `index.html`; open **Start here** inside the app for the quick walkthrough. The free scope remains available without a paid purchase.
+
+## Business quick start
+
+1. Select Reload sample data to see fictional properties, or Add a listing / Import a CSV using name, cost, commute, space and beds.
+2. Adjust the relative priority sliders. Choose how to sort the listings, and expand individual score details.
+3. Check raw values and missing criteria; a listing missing a positively weighted criterion remains unranked.
+4. Choose Export report to keep the raw criteria, relative scores and selected weights.
+
+**Expected example:** The sample has four listings, three comparable under the default weights. Scores change as you adjust priorities or listings.
+
+**Data and scope:** No scraping, appraisal, investment forecasts, or professional housing or financial advice. Scores compare only the supplied data.
+
+## Custom version (optional, separately scoped)
+
+A polished paid build could add: Branded listing reports, business-specific criteria, authorized property-data integrations and team review. These are customization ideas, not currently included or sold. [Request a custom build](https://github.com/SCRF-IT/scrf-it.portfolio.io/issues/new?title=SpaceScan%20custom%20build%20inquiry). Feature requests are public, so describe the workflow without private records, passwords or contact details.
+
+## Technical notes and reviewer evidence
 
 A local, transparent property-listing comparison tool. A property seeker or agent can enter their own candidate listings, set relative criteria weights, and export an inspectable comparison. Uses fictional sample listings by default.
 

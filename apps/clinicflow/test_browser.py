@@ -72,7 +72,7 @@ def run():
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
         page.screenshot(path=str(HERE / "screenshot-mobile.png"), full_page=True)
         browser.close()
-    print("PASS ClinicFlow: sample metrics, time/overlap rules, conflict reports, valid/invalid add/edit/remove, CSV, date filter, persistence, clear/reset, mobile, no page errors.")
+    print("PASS CareCore: sample metrics, time/overlap rules, conflict reports, valid/invalid add/edit/remove, CSV, date filter, persistence, clear/reset, mobile, no page errors.")
 
 if __name__ == "__main__":
     run()

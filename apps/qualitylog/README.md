@@ -1,4 +1,23 @@
-# QualityLog — manufacturing inspection dashboard
+# CheckChain — manufacturing inspection dashboard
+
+> **Free core • Inspection logging and defect analysis.** No payment, account, installation, API key or server is needed to try the browser utility with its built-in example. Open `index.html`; open **Start here** inside the app for the quick walkthrough. The free scope remains available without a paid purchase.
+
+## Business quick start
+
+1. Select Load sample to see fictional production inspection rows. Choose Add inspection with batch, date and unit counts.
+2. Enter the number inspected and number defective; choose one primary category (None if no defective units).
+3. Review the defect rate and Pareto chart. Edit/remove records or filter by batch to inspect a specific group.
+4. Select Export report CSV to save the filtered inspection log for review.
+
+**Expected example:** The sample includes 880 inspected units and 35 defective units (4.0% rounded), with defect categories ranked by count.
+
+**Data and scope:** Count mutually exclusive inspected-unit groups to avoid double-counting. No hardware control, compliance certification or engineering recommendations.
+
+## Custom version (optional, separately scoped)
+
+A polished paid build could add: Custom defect taxonomies, multi-line reports, lot traceability and quality-system integrations. These are customization ideas, not currently included or sold. [Request a custom build](https://github.com/SCRF-IT/scrf-it.portfolio.io/issues/new?title=CheckChain%20custom%20build%20inquiry). Feature requests are public, so describe the workflow without private records, passwords or contact details.
+
+## Technical notes and reviewer evidence
 
 A dependency-free standalone browser demo for a fictional workshop quality analyst.
 

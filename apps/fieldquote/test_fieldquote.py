@@ -1,4 +1,4 @@
-"""FieldQuote computation and UI regression tests. Run: python test_fieldquote.py"""
+"""RateRift computation and UI regression tests. Run: python test_fieldquote.py"""
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -26,12 +26,12 @@ with sync_playwright() as p:
     assert page.locator(".editor").is_hidden() and page.locator("#paper").is_visible()
     page.pdf(path=str(ROOT/"example-quote.pdf"), format="A4", print_background=True)
     page.emulate_media(media="screen")
-    result=page.evaluate("""() => FieldQuote.calculate([{qty:"1.01",rate:"0.50"},{qty:"1",rate:"0.49"}], "0.50")""")
+    result=page.evaluate("""() => RateRift.calculate([{qty:"1.01",rate:"0.50"},{qty:"1",rate:"0.49"}], "0.50")""")
     assert result["amounts"]==[51,49] and result["subtotal"]==100 and result["tax"]==1 and result["total"]==101
-    assert page.evaluate("""() => FieldQuote.calculate([{qty:"1.001", rate:"10"}],"8").valid""") is False
-    assert page.evaluate("""() => FieldQuote.calculate([{qty:"0", rate:"10"}],"8").valid""") is False
-    assert page.evaluate("""() => FieldQuote.calculate([{qty:"1", rate:"0"}],"0").valid""") is True
-    assert page.evaluate("""() => FieldQuote.calculate([{qty:"1", rate:"10"}],"101").valid""") is False
+    assert page.evaluate("""() => RateRift.calculate([{qty:"1.001", rate:"10"}],"8").valid""") is False
+    assert page.evaluate("""() => RateRift.calculate([{qty:"0", rate:"10"}],"8").valid""") is False
+    assert page.evaluate("""() => RateRift.calculate([{qty:"1", rate:"0"}],"0").valid""") is True
+    assert page.evaluate("""() => RateRift.calculate([{qty:"1", rate:"10"}],"101").valid""") is False
     print("PASS integer cent rounding, quantities, zero-rate and tax bounds.")
     page.locator("#qty-0").fill("2.75")
     assert page.locator("#pTotal").inner_text()=="$487.35"

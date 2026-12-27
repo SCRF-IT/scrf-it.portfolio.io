@@ -1,0 +1,13 @@
+PASS RateRift four-step guide, mobile 390/320px, scoped custom-build link
+PASS TaskTrace four-step guide, mobile 390/320px, scoped custom-build link
+PASS PayPulse four-step guide, mobile 390/320px, scoped custom-build link
+PASS StockSync four-step guide, mobile 390/320px, scoped custom-build link
+PASS LearnLink four-step guide, mobile 390/320px, scoped custom-build link
+PASS FrameFlux four-step guide, mobile 390/320px, scoped custom-build link
+PASS CheckChain four-step guide, mobile 390/320px, scoped custom-build link
+PASS CareCore four-step guide, mobile 390/320px, scoped custom-build link
+PASS CrewCast four-step guide, mobile 390/320px, scoped custom-build link
+PASS SpaceScan four-step guide, mobile 390/320px, scoped custom-build link
+PASS ShiftStack four-step guide, mobile 390/320px, scoped custom-build link
+PASS TradeTag four-step guide, mobile 390/320px, scoped custom-build link
+PASS business guide: 12 functional local routes, mobile/desktop, no JS errors.

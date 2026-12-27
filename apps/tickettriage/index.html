@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111514">
 <meta name="description" content="A rule-based support ticket triage workspace, with CSV imports, queue review and human override.">
-<title>TicketTriage · SCRF Industry Lab</title>
+<title>TaskTrace · SCRF Industry Lab</title>
 <link rel="icon" href="../../favicon.svg">
 <style>
 :root{color-scheme:dark;--bg:#111514;--surface:#171c1a;--surface2:#202822;--line:#354039;--accent:#d6fc72;--text:#f1f5ef;--muted:#abb9ae;--dim:#899b8f;--teal:#8cc9b1;--red:#f9ae9b;--amber:#eace90;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:Inter,system-ui,sans-serif}
@@ -13,12 +13,39 @@
 @media(max-width:1050px){.shell{width:calc(100% - 30px)}.work{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.filter-bar{grid-template-columns:1fr 1fr}.queue th:first-child{width:40%}.queue th:nth-child(2){width:20%}.queue th:nth-child(3){width:17%}.queue th:nth-child(4){width:23%}}
 @media(max-width:760px){.shell{width:calc(100% - 26px)}.hero{padding:26px 0 19px}.work{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr;gap:8px}.metric{min-height:83px;padding:11px 13px}.metric-value{font-size:26px}.metric-label{font-size:10px}.details{position:static}.filter-bar{grid-template-columns:1fr 1fr}.queue{min-width:490px}.card-head{padding:13px}.detail-content{padding:16px}.detail-title{font-size:20px}.hero .actions{width:100%}.mobile-return{display:block}}
 @media(max-width:420px){.btn{font-size:11px;padding:8px 9px}.shell{width:calc(100% - 20px)}.metric-value span{display:none}.detail-actions .btn{min-width:90px}.detail-title{font-size:19px}.review-fields{grid-template-columns:1fr}}
+
+/* Shared SCRF free-core walkthrough; no JavaScript or dependencies. */
+.scrf-start{border:1px solid #405347;background:#17231c;color:#edf5ef;border-radius:12px;margin:0 0 22px;overflow:hidden;font:inherit;line-height:1.5}
+.scrf-start summary{display:flex;gap:12px;align-items:center;flex-wrap:wrap;cursor:pointer;padding:13px 16px;color:#eaf2eb;font-weight:700;list-style:none;outline-offset:-4px}
+.scrf-start summary::-webkit-details-marker{display:none}.scrf-start summary::before{content:"+";font-size:19px;color:#cafa70}.scrf-start[open] summary::before{content:"−"}
+.scrf-start summary:focus-visible{outline:2px solid #cafa70}
+.scrf-free{border:1px solid #668b4a;border-radius:4px;padding:3px 7px;color:#d1fc88;background:#233821;font:700 10px/1.4 ui-monospace,monospace;letter-spacing:.08em}
+.scrf-guide-hint{margin-left:auto;color:#a9bdac;font-size:12px;font-weight:500}
+.scrf-guide-body{border-top:1px solid #405347;padding:16px 20px 18px;color:#c0ccc3}.scrf-guide-body strong{color:#edf5ef}.scrf-guide-body p{margin:8px 0}.scrf-guide-lead{color:#d3e5d8}.scrf-guide-body ol{padding-left:22px;margin:12px 0}.scrf-guide-body li{padding:4px 0}
+.scrf-guide-upgrade{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#203326;border:1px solid #48634a;border-radius:8px;padding:13px 14px;margin:14px 0 6px}.scrf-guide-upgrade>div{flex:1;min-width:200px}.scrf-guide-upgrade p{font-size:13px;margin:4px 0}
+.scrf-guide-link{display:inline-block;background:#cafa70;color:#111a11!important;font-weight:800;padding:10px 14px;text-decoration:none!important;border-radius:7px;white-space:normal}.scrf-guide-link:hover{background:#e0ffaf}
+.scrf-guide-fineprint{font-size:12px;color:#a9bdac}.scrf-guide-fineprint a{color:#cafa70}.scrf-start a:focus-visible{outline:2px solid #cafa70;outline-offset:3px}
+@media(max-width:520px){.scrf-start summary{gap:8px;padding:10px 12px}.scrf-guide-hint{margin-left:0}.scrf-guide-body{padding:12px}.scrf-guide-upgrade>div{min-width:0}}
+@media print{.scrf-start{display:none!important}}
 </style>
 </head>
 <body>
 <header class="topbar"><div class="shell"><a class="brand" href="../../index.html" aria-label="SCRF portfolio"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>SCRF<span>.</span></a><a class="crumb" href="../../index.html#industry">← INDUSTRY LAB / IT SUPPORT</a><span class="crumb">DEMO · 02</span></div></header>
 <main class="shell">
-<div class="hero"><div><p class="eyebrow">Service desk operations / Queue review</p><h1>Ticket<em>Triage.</em></h1><p class="subtitle">A quick first pass for a support queue. Deterministic rules propose a category and urgency; a human agent reviews and overrides each decision.</p></div><div class="actions"><button class="btn" id="sample" type="button">↻ Load sample</button><label class="btn file-label" for="upload">↑ Import CSV<input type="file" id="upload" accept=".csv,text/csv" aria-label="Import ticket CSV"></label><button class="btn primary" id="export" type="button">↓ Export filtered queue</button></div></div>
+<div class="hero"><div><p class="eyebrow">Service desk operations / Queue review</p><h1>Task<em>Trace.</em></h1><p class="subtitle">A quick first pass for a support queue. Deterministic rules propose a category and urgency; a human agent reviews and overrides each decision.</p></div><div class="actions"><button class="btn" id="sample" type="button">↻ Load sample</button><label class="btn file-label" for="upload">↑ Import CSV<input type="file" id="upload" accept=".csv,text/csv" aria-label="Import ticket CSV"></label><button class="btn primary" id="export" type="button">↓ Export filtered queue</button></div></div>
+<details class="scrf-start">
+  <summary><span class="scrf-free">FREE CORE</span> Start here · Support ticket prioritization <span class="scrf-guide-hint">4 quick steps</span></summary>
+  <div class="scrf-guide-body">
+    <p class="scrf-guide-lead">Try the built-in example first. No account, installation, API key or payment required.</p>
+    <ol><li>Load sample to see ten fictional tickets. Alternatively, use Import CSV with ticket_id, subject and description (requestor and created_at are optional).</li><li>Select a ticket to inspect the suggested category, priority and reason. Review the original description.</li><li>Choose the correct category, priority and status; select Save decision or Escalate ticket. Escalation changes local status only.</li><li>Filter the queue if needed and select Export filtered queue to save the visible rows as CSV.</li></ol>
+    <p><strong>What you should see:</strong> The example starts with two P1, two P2, three P3 and three P4 tickets. The CSV includes rule suggestions and your final decisions.</p>
+    <p><strong>Use responsibly:</strong> Remove customer, employee and incident-sensitive details from imported data. Rules are suggestions, not security detection.</p>
+    <div class="scrf-guide-upgrade"><div><strong>Need a polished version for your business?</strong><p>ITSM connectors, company-specific routing rules, SLA dashboards and human-approved notifications. These are possible custom-build features, not part of the free tool.</p></div>
+      <a class="scrf-guide-link" href="https://github.com/SCRF-IT/scrf-it.portfolio.io/issues/new?title=TaskTrace%20custom%20build%20inquiry" target="_blank" rel="noopener noreferrer">Request a custom build ↗</a>
+    </div><p class="scrf-guide-fineprint">Feature requests on GitHub are public: describe the workflow, not private business, customer, employee or patient information. No payment is collected here. <a href="README.md">Detailed setup, CSV formats &amp; reviewer tests</a>.</p>
+  </div>
+</details>
+
 <div id="error" role="alert" class="error" hidden></div>
 <div class="metrics" aria-label="Queue metrics and quick filters">
 <button class="metric" data-quick="all" type="button" aria-pressed="true"><span class="metric-label">All tickets</span><span class="metric-value" id="statAll">0 <span>IN QUEUE</span></span></button>
@@ -53,7 +80,7 @@
 <p class="status" id="status" role="status" aria-live="polite"></p>
 <div class="notice"><strong>Import format:</strong> UTF-8 CSV with required columns <code>ticket_id,subject,description</code> and optional <code>requestor,created_at</code>. Import replaces the current local queue after validation. Data stays in this browser. The rule suggestions are deliberately simple; verify incident severity using your organization's policies. No real help desk, notification or AI integration.
 <br><button type="button" class="btn" id="downloadSample">Download example CSV</button></div>
-<footer class="footer"><span>TICKETTRIAGE · LOCAL RULE ENGINE / HUMAN REVIEW</span><a href="../../index.html">← Back to SCRF portfolio</a></footer>
+<footer class="footer"><span>TASKTRACE · LOCAL RULE ENGINE / HUMAN REVIEW</span><a href="../../index.html">← Back to SCRF portfolio</a></footer>
 </main>
 <script>
 "use strict";
@@ -243,9 +270,9 @@ $("upload").addEventListener("change",async e=>{
  finally{e.target.value="";}
 });
 function download(name,content){const url=URL.createObjectURL(new Blob(["\uFEFF",content],{type:"text/csv;charset=utf-8;"}));const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-$("export").addEventListener("click",()=>{const list=getFiltered();if(!list.length)return;download("tickettriage-queue.csv",makeExport(list));notify(`${list.length} visible ticket(s) exported in queue order.`);});
-$("downloadSample").addEventListener("click",()=>download("tickettriage-example.csv",csvContent(inputHeaders,sampleRecords)));
-window.TicketTriage={parseCSV,parseTicketCSV,classify,makeTicket,sortQueue,sampleTickets,makeExport,csvContent};
+$("export").addEventListener("click",()=>{const list=getFiltered();if(!list.length)return;download("tasktrace-queue.csv",makeExport(list));notify(`${list.length} visible ticket(s) exported in queue order.`);});
+$("downloadSample").addEventListener("click",()=>download("tasktrace-example.csv",csvContent(inputHeaders,sampleRecords)));
+window.TaskTrace={parseCSV,parseTicketCSV,classify,makeTicket,sortQueue,sampleTickets,makeExport,csvContent};
 render();notify("Ready · fictional example or your locally saved queue.");
 </script>
 </body>

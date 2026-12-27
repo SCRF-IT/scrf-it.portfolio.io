@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parent.parent
 OUT=Path(__file__).resolve().parent/'generated'
 OUT.mkdir(exist_ok=True)
-APPS={'fieldquote':'FieldQuote','tickettriage':'TicketTriage','invoicecheck':'InvoiceCheck','stocksignal':'StockSignal','studysprint':'StudySprint','clipkit':'ClipKit','qualitylog':'QualityLog','clinicflow':'ClinicFlow','volunteermatch':'VolunteerMatch','propertycompare':'PropertyCompare','shiftboard':'ShiftBoard'}
+APPS={'fieldquote':'RateRift','tickettriage':'TaskTrace','invoicecheck':'PayPulse','stocksignal':'StockSync','studysprint':'LearnLink','clipkit':'FrameFlux','qualitylog':'CheckChain','clinicflow':'CareCore','volunteermatch':'CrewCast','propertycompare':'SpaceScan','shiftboard':'ShiftStack','tradetag':'TradeTag'}
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, format, *args): pass
 @contextlib.contextmanager
@@ -30,12 +30,12 @@ def run(browser, url, require_all):
     page.goto(url)
     assert page.title()=='SCRF — Practical software. Real problems.'
     assert page.locator('#work .project').count()==4
-    assert page.locator('#lab-grid article:visible').count()==11
+    assert page.locator('#lab-grid article:visible').count()==12
     assert page.locator('#lab-grid article h3').all_text_contents()==list(APPS.values())
     demos=page.locator('#lab-grid [data-status=demo]').count()
-    if require_all: assert demos==11, f'Expected all 11 present: {demos}'
+    if require_all: assert demos==12, f'Expected all 12 present: {demos}'
     assert page.locator('#lab-grid .lab-demo').count()==demos
-    assert page.locator('#lab-grid [data-status=planned]').count()==11-demos
+    assert page.locator('#lab-grid [data-status=planned]').count()==12-demos
     assert page.locator('#lab-grid .lab-preview img').count()==demos
     previews=page.evaluate('''async () => { const images=Array.from(document.querySelectorAll('.lab-preview img')); images.forEach(img=>img.loading='eager'); await Promise.all(images.map(img=>img.decode())); return images.map(img=>[img.getAttribute('src'),img.naturalWidth]); }''')
     assert all(width>0 and (ROOT/src).is_file() for src,width in previews), previews
@@ -43,7 +43,7 @@ def run(browser, url, require_all):
     for width,height in [(1440,1000),(1024,900),(768,1000),(390,844),(360,800),(320,640)]:
         page.set_viewport_size({'width':width,'height':height}); page.goto(url)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),f'Horizontal overflow at {width}'
-        for group,n in [('operations',4),('business',3),('people',4),('all',11)]:
+        for group,n in [('operations',4),('business',4),('people',4),('all',12)]:
             page.locator(f'[data-filter={group}]').click()
             assert page.locator('#lab-grid article:visible').count()==n
             assert page.locator(f'[data-filter={group}]').get_attribute('aria-pressed')=='true'
@@ -87,9 +87,9 @@ def run(browser, url, require_all):
 def run_nojs(browser,url,demos):
     transport='HTTP' if url.startswith('http') else 'file'
     context=browser.new_context(java_script_enabled=False,viewport={'width':390,'height':844});page=context.new_page();page.goto(url)
-    assert page.locator('#lab-grid article:visible').count()==11
+    assert page.locator('#lab-grid article:visible').count()==12
     assert page.locator('#lab-grid .lab-demo').count()==demos
-    print(f'PASS {transport} JavaScript disabled: all 11 cards remain visible, {demos} verified demo links accessible.')
+    print(f'PASS {transport} JavaScript disabled: all 12 cards remain visible, {demos} verified demo links accessible.')
     context.close()
 
 if __name__=='__main__':

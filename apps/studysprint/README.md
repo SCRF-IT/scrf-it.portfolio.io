@@ -1,4 +1,23 @@
-# StudySprint
+# LearnLink
+
+> **Free core • Training flashcards and practice quizzes.** No payment, account, installation, API key or server is needed to try the browser utility with its built-in example. Open `index.html`; open **Start here** inside the app for the quick walkthrough. The free scope remains available without a paid purchase.
+
+## Business quick start
+
+1. Select Load sample to see networking flashcards, or paste a topic outline with one term: answer or question | answer per line.
+2. Select Generate deck. Review and edit reference answers, or use Add card to add a missing topic.
+3. Choose Flashcards or Practice quiz. Reveal or check answers and mark Got it or Review again; optionally use the timer.
+4. Select Export JSON to save your cards and progress; Import JSON restores a saved deck on another browser.
+
+**Expected example:** The original sample creates six cards. Recall and mastery update when you self-grade; the JSON is a portable backup.
+
+**Data and scope:** Reference answers are supplied by you; quiz matching is a study aid, not semantic grading or an employee certification.
+
+## Custom version (optional, separately scoped)
+
+A polished paid build could add: Business-specific training decks, team reporting, shared content libraries and integrations with a learning platform. These are customization ideas, not currently included or sold. [Request a custom build](https://github.com/SCRF-IT/scrf-it.portfolio.io/issues/new?title=LearnLink%20custom%20build%20inquiry). Feature requests are public, so describe the workflow without private records, passwords or contact details.
+
+## Technical notes and reviewer evidence
 
 An offline-first SCRF Lab education prototype. Open `index.html` in a modern browser or serve the folder statically. No build step, API key, or account is required.
 

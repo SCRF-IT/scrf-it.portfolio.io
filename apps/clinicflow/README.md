@@ -1,4 +1,23 @@
-# ClinicFlow — fictional healthcare administration demo
+# CareCore — fictional healthcare administration demo
+
+> **Free core • Fictional appointment scheduling review.** No payment, account, installation, API key or server is needed to try the browser utility with its built-in example. Open `index.html`; open **Start here** inside the app for the quick walkthrough. The free scope remains available without a paid purchase.
+
+## Business quick start
+
+1. Select Load sample to view fictional appointments. Choose the Appointment day.
+2. Use Add demo visit to enter an anonymous fictional visit ID, provider, room, time and duration.
+3. Review provider lanes, Scheduling alerts and conflict pairs. Edit or remove a fictional visit to test the schedule.
+4. Select Export day CSV to save a nonclinical schedule report for that selected date.
+
+**Expected example:** The sample has six active visits, two conflicting pairs and 31.9% booked provider capacity; wait time is based only on entered timestamps.
+
+**Data and scope:** Fictional data only. Never enter actual patient, medical, contact or health records. This is not HIPAA-certified or clinical software.
+
+## Custom version (optional, separately scoped)
+
+A polished paid build could add: A separately scoped administrative scheduling system with business-specific rules, integrations and appropriate privacy/security review. These are customization ideas, not currently included or sold. [Request a custom build](https://github.com/SCRF-IT/scrf-it.portfolio.io/issues/new?title=CareCore%20custom%20build%20inquiry). Feature requests are public, so describe the workflow without private records, passwords or contact details.
+
+## Technical notes and reviewer evidence
 
 A dependency-free standalone browser demo for reviewing a synthetic appointment schedule.
 

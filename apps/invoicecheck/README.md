@@ -1,4 +1,23 @@
-# InvoiceCheck
+# PayPulse
+
+> **Free core • Invoice and payment reconciliation.** No payment, account, installation, API key or server is needed to try the browser utility with its built-in example. Open `index.html`; open **Start here** inside the app for the quick walkthrough. The free scope remains available without a paid purchase.
+
+## Business quick start
+
+1. Select Load sample ledgers to see fictional invoices and payments. To use your own anonymized data, paste or upload the two CSVs.
+2. Select the reporting date and Reconcile ledgers. Review matched payments, positive open balances and overdue invoices.
+3. Investigate duplicate, unmatched or ambiguous records in the Review queue; use the register filters to inspect them.
+4. Select Export report CSV to save the complete reconciliation report. Correct the underlying data and recalculate if needed.
+
+**Expected example:** The example recognizes $3,360 in invoices, $2,240 matched, $1,170 positive open balances and $500 overdue, with five exceptions.
+
+**Data and scope:** Use anonymized ledgers; no bank connection or automated accounting advice. Invoice IDs must match exactly.
+
+## Custom version (optional, separately scoped)
+
+A polished paid build could add: Accounting platform imports, scheduled reconciliation, business-specific exception policies and multi-user review. These are customization ideas, not currently included or sold. [Request a custom build](https://github.com/SCRF-IT/scrf-it.portfolio.io/issues/new?title=PayPulse%20custom%20build%20inquiry). Feature requests are public, so describe the workflow without private records, passwords or contact details.
+
+## Technical notes and reviewer evidence
 
 A browser-only ledger reconciliation demonstrator for bookkeepers and professional-service businesses. Open `index.html` in a modern browser; no server, packages, API keys or paid services are required.
 

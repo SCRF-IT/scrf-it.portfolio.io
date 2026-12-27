@@ -1,4 +1,23 @@
-# ShiftBoard
+# ShiftStack
+
+> **Free core • Service checklist and shift handoff.** No payment, account, installation, API key or server is needed to try the browser utility with its built-in example. Open `index.html`; open **Start here** inside the app for the quick walkthrough. The free scope remains available without a paid purchase.
+
+## Business quick start
+
+1. Select Reload sample data to explore a fictional dinner shift. Use Update shift to edit the shift details.
+2. Complete checklist items and add a task; change menu availability as needed using the service availability controls.
+3. Add or edit handoff notes and update their status so the next shift knows what remains unresolved.
+4. Select Export report for the complete text handoff or Print summary to create a printable copy.
+
+**Expected example:** The sample includes six tasks, service availability exceptions and handoff notes; counters update as you complete work.
+
+**Data and scope:** Use non-sensitive notes only. This is a single-browser handoff utility, not payroll, employee tracking or a live POS.
+
+## Custom version (optional, separately scoped)
+
+A polished paid build could add: Multi-shift history, role-based dashboards, restaurant-specific checklists, shared schedules and POS integrations. These are customization ideas, not currently included or sold. [Request a custom build](https://github.com/SCRF-IT/scrf-it.portfolio.io/issues/new?title=ShiftStack%20custom%20build%20inquiry). Feature requests are public, so describe the workflow without private records, passwords or contact details.
+
+## Technical notes and reviewer evidence
 
 A practical hospitality handoff dashboard for a restaurant shift lead. It combines menu availability, a checklist, and handoff notes so the next shift can see unfinished operations at a glance.
 

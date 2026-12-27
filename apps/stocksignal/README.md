@@ -1,4 +1,23 @@
-# StockSignal
+# StockSync
+
+> **Free core • Inventory and order pick planning.** No payment, account, installation, API key or server is needed to try the browser utility with its built-in example. Open `index.html`; open **Start here** inside the app for the quick walkthrough. The free scope remains available without a paid purchase.
+
+## Business quick start
+
+1. Select Load sample to view fictional inventory and orders. Upload or paste the inventory and open-order CSVs for a different scenario.
+2. Select Calculate stock. Review on-hand, demanded, allocated and unfilled units; inspect reorder warnings and unknown SKUs.
+3. Filter by inventory status or search for a SKU/bin. Review the Pick queue and check unfilled lines.
+4. Download Stock report CSV and Pick list CSV. Verify your priorities and available quantities before fulfilling orders.
+
+**Expected example:** The example has 6 SKUs, 86 units demanded, 81 allocated and 5 unfilled; the pick list never allocates more than on hand.
+
+**Data and scope:** The free core uses row-order allocation and local CSV input, not live warehouse counts or supplier purchasing.
+
+## Custom version (optional, separately scoped)
+
+A polished paid build could add: Barcode workflows, supplier rules, stock history, shipping-priority allocation and ERP/e-commerce integrations. These are customization ideas, not currently included or sold. [Request a custom build](https://github.com/SCRF-IT/scrf-it.portfolio.io/issues/new?title=StockSync%20custom%20build%20inquiry). Feature requests are public, so describe the workflow without private records, passwords or contact details.
+
+## Technical notes and reviewer evidence
 
 A lightweight inventory health and order-picking demonstrator. Open `index.html` directly in a modern browser. No external services, API keys or dependencies are required.
 
