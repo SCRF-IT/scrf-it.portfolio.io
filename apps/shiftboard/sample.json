@@ -1,0 +1,100 @@
+{
+  "shift": {
+    "name": "Dinner service",
+    "date": "2027-01-09",
+    "lead": "Shift lead A"
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "name": "Check prep station inventory",
+      "area": "Kitchen",
+      "done": true
+    },
+    {
+      "id": "t2",
+      "name": "Verify menu availability",
+      "area": "Kitchen",
+      "done": true
+    },
+    {
+      "id": "t3",
+      "name": "Prepare service stations",
+      "area": "Front of house",
+      "done": true
+    },
+    {
+      "id": "t4",
+      "name": "Review reservations with floor team",
+      "area": "Front of house",
+      "done": false
+    },
+    {
+      "id": "t5",
+      "name": "Restock takeout packaging",
+      "area": "Kitchen",
+      "done": false
+    },
+    {
+      "id": "t6",
+      "name": "Sanitize counters and reset stations",
+      "area": "Closing",
+      "done": false
+    }
+  ],
+  "menu": [
+    {
+      "id": "m1",
+      "name": "Garden soup",
+      "category": "Starter",
+      "status": "Available"
+    },
+    {
+      "id": "m2",
+      "name": "Roasted veggie bowl",
+      "category": "Main",
+      "status": "Available"
+    },
+    {
+      "id": "m3",
+      "name": "Citrus chicken plate",
+      "category": "Main",
+      "status": "Limited"
+    },
+    {
+      "id": "m4",
+      "name": "Herbal iced tea",
+      "category": "Drink",
+      "status": "Available"
+    },
+    {
+      "id": "m5",
+      "name": "Chocolate tart",
+      "category": "Dessert",
+      "status": "Sold out"
+    }
+  ],
+  "notes": [
+    {
+      "id": "n1",
+      "area": "Supplies",
+      "priority": "Urgent",
+      "text": "Takeout containers are low. Check backup stock before lunch.",
+      "status": "Open"
+    },
+    {
+      "id": "n2",
+      "area": "Kitchen",
+      "priority": "Normal",
+      "text": "Prep extra vegetable bowl portions for tomorrow.",
+      "status": "Open"
+    },
+    {
+      "id": "n3",
+      "area": "Front of house",
+      "priority": "Normal",
+      "text": "Restock menus at server station.",
+      "status": "Resolved"
+    }
+  ]
+}

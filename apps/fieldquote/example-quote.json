@@ -1,0 +1,19 @@
+{
+  "fictional": true,
+  "company": "Greenline Field Services",
+  "client": "Morgan Ellis (example)",
+  "job": "Spring garden cleanup & mulch",
+  "quoteId": "FQ-2401",
+  "issueDate": "2027-01-08",
+  "site": "123 Sample Lane · Fictional site",
+  "tax": "8.00",
+  "validDays": "30",
+  "notes": "Includes cleanup and removal of green waste. Additional work requires customer approval. Sample pricing and tax rate are illustrative only.",
+  "items": [
+    {"description": "Garden bed cleanup", "unit": "hour", "qty": "3.50", "rate": "55.00"},
+    {"description": "Hardwood mulch", "unit": "load", "qty": "2", "rate": "72.50"},
+    {"description": "Planting labor", "unit": "hour", "qty": "2", "rate": "55.00"},
+    {"description": "Haul away green waste", "unit": "flat fee", "qty": "1", "rate": "45.00"}
+  ],
+  "expected": {"subtotal": 49250, "tax": 3940, "total": 53190}
+}

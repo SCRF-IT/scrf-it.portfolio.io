@@ -1,0 +1,2 @@
+PASS actual ZIP archive CRC validation, entry names, PNG pixel dimensions.
+PASS Chromium desktop/mobile: sample, exact output dimensions, PNG/JPEG/WebP encoding, crop focus, contain, custom size validation, own-file load, synthetic WebM frame seeking, 390px and 320px mobile overflow checks, no page errors.

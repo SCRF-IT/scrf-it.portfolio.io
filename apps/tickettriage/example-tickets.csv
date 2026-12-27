@@ -1,0 +1,11 @@
+ticket_id,subject,description,requestor,created_at
+SD-1042,Multiple users report portal outage,The customer portal is down and unavailable for all users. Requests fail with HTTP 503.,Operations desk,2027-01-08 08:10
+SD-1043,Suspicious account activity,An employee clicked a phishing link and reports a possible compromised account. Primary mailbox is sending strange messages.,Security contact,2027-01-08 08:13
+SD-1044,Payroll export blocked,Finance cannot access the reporting workspace; payroll deadline today. Work is blocked for two analysts.,Finance desk,2027-01-08 08:16
+SD-1045,Checkout unusually slow,"Checkout pages are very slow, with intermittent timeouts. Several users are affected.",Store operations,2027-01-08 08:28
+SD-1046,Duplicate monthly subscription charge,The invoice shows two payment entries for the same monthly plan. Please review the billing history.,Billing contact,2027-01-08 08:35
+SD-1047,New team member needs access,Please create a new account for training. No urgent deadline.,People operations,2027-01-08 08:42
+SD-1048,Report sort button returns error,"When sorting the activity report by date, the browser displays an error. Workaround: export to CSV.",Analyst desk,2027-01-08 08:49
+SD-1049,Request for a help article,Could you share the documentation for exporting saved filters? How do I use the feature?,Learning desk,2027-01-08 09:02
+SD-1050,Desktop app freezes after update,User reports app crashes when saving a draft after an update. A local backup is available.,Support desk,2027-01-08 09:10
+SD-1051,Password reset request,User forgot password and needs a routine password reset. No other users affected.,Access desk,2027-01-08 09:13

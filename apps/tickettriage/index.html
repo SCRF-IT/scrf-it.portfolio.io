@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111514">
+<meta name="description" content="A rule-based support ticket triage workspace, with CSV imports, queue review and human override.">
+<title>TaskTrace · SCRF Industry Lab</title>
+<link rel="icon" href="../../favicon.svg">
+<style>
+:root{color-scheme:dark;--bg:#111514;--surface:#171c1a;--surface2:#202822;--line:#354039;--accent:#d6fc72;--text:#f1f5ef;--muted:#abb9ae;--dim:#899b8f;--teal:#8cc9b1;--red:#f9ae9b;--amber:#eace90;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 var(--sans)}a{color:inherit}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.shell{width:min(1320px,calc(100% - 48px));margin:auto}.topbar{border-bottom:1px solid var(--line);padding:15px 0;background:#141a16}.topbar .shell{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-size:22px;font-weight:850;line-height:1;letter-spacing:-.08em;text-decoration:none;display:flex;gap:8px;align-items:center}.brand span{color:var(--accent)}.brandmark{display:grid;grid-template-columns:repeat(2,8px);grid-template-rows:repeat(2,8px);gap:2px;transform:rotate(-12deg)}.brandmark i{display:block;border-radius:2px;background:var(--accent)}.brandmark i:nth-child(2){opacity:.5}.brandmark i:nth-child(3){opacity:.32}.crumb{font:11px/1.6 var(--mono);color:var(--muted);text-decoration:none}.crumb:hover{color:var(--accent)}.hero{padding:34px 0 23px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}.eyebrow{color:var(--accent);font:11px var(--mono);letter-spacing:.11em;text-transform:uppercase;margin:0 0 10px;display:flex;gap:7px;align-items:center}.eyebrow:before{content:"";height:8px;width:8px;background:var(--accent);border-radius:50%;box-shadow:0 0 10px #d6fc7250}h1{font-size:clamp(33px,5vw,53px);letter-spacing:-.055em;line-height:1.05;margin:0}h1 em{color:var(--accent);font-style:normal}h2{font-size:19px;line-height:1.3;margin:0;letter-spacing:-.035em}h3{margin:0;font-size:15px}.subtitle{color:var(--muted);margin:10px 0 0;max-width:660px;font-size:14px}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;border:1px solid #4b5b4c;border-radius:6px;background:transparent;color:var(--text);padding:8px 12px;font-size:12px;font-weight:700;white-space:normal}.btn:hover:not(:disabled){background:#29382d;border-color:var(--accent)}.btn.primary{background:var(--accent);border-color:var(--accent);color:#18220f}.btn.primary:hover:not(:disabled){background:#e7ffa1}.btn.warn{border-color:#9c644e;color:#ffd0bd;background:#3b2c24}.btn.warn:hover:not(:disabled){background:#51372c;border-color:var(--red)}.file-label{position:relative;overflow:hidden;cursor:pointer}.file-label input{position:absolute;width:1px!important;height:1px!important;padding:0!important;opacity:0;bottom:0;left:0}.file-label:focus-within{outline:3px solid var(--accent);outline-offset:3px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:15px}.metric{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:15px 16px;position:relative;min-height:105px;text-align:left}.metric[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.metric:hover{background:#202923}.metric-label{font:11px var(--mono);letter-spacing:.045em;text-transform:uppercase;color:var(--muted)}.metric-value{font-size:33px;line-height:1.2;letter-spacing:-.055em;font-weight:750;color:var(--text);margin:6px 0 0;display:flex;gap:10px;align-items:end}.metric-value span{margin-bottom:3px;color:var(--dim);font:10px var(--mono);letter-spacing:0}.metric.critical .metric-value{color:var(--red)}.metric.high .metric-value{color:var(--amber)}.metric.escalated .metric-value{color:var(--accent)}.metric:after{content:"↗";font-size:15px;color:var(--dim);position:absolute;right:12px;top:10px}.work{display:grid;grid-template-columns:minmax(0,1.46fr) minmax(0,1fr);gap:14px;align-items:start}.card{border:1px solid var(--line);background:var(--surface);border-radius:12px;overflow:hidden;min-width:0}.card-head{padding:16px 17px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.subtle{color:var(--muted);font-size:12px;margin:5px 0 0}.filter-bar{padding:12px 13px;display:grid;grid-template-columns:minmax(110px,1.3fr) repeat(3,minmax(85px,1fr));gap:7px;border-bottom:1px solid var(--line)}.field label{display:block;color:var(--muted);font-size:11px;font-weight:650;margin-bottom:4px}input,select{width:100%;background:#111714;border:1px solid #425146;border-radius:6px;color:var(--text);padding:8px;min-width:0;min-height:39px;font-size:12px}input::placeholder{color:#84968a}.table-scroll{overflow-x:auto}.queue{width:100%;border-collapse:collapse;font-size:12px;min-width:540px;table-layout:fixed}.queue th{padding:12px 10px;text-align:left;color:var(--muted);font:10px var(--mono);letter-spacing:.02em;background:#1d2520;border-bottom:1px solid var(--line)}.queue th:first-child{width:43%;padding-left:14px}.queue th:nth-child(2){width:20%}.queue th:nth-child(3){width:16%}.queue th:nth-child(4){width:21%}.queue td{padding:11px 10px;border-bottom:1px solid #303a33;vertical-align:middle;overflow-wrap:anywhere}.queue td:first-child{padding-left:14px}.queue tr:last-child td{border:0}.queue tr.selected{background:#28372a}.queue tbody tr:not(.selected):hover{background:#212a23}.ticket-button{border:0;padding:0;background:none;color:var(--text);text-align:left;width:100%;font-size:13px;font-weight:650;line-height:1.35;overflow-wrap:anywhere}.ticket-button:hover{color:var(--accent)}.ticket-id{display:block;color:var(--teal);font:10px/1.5 var(--mono);letter-spacing:.02em;margin-bottom:2px}.ticket-requestor{color:var(--dim);font-size:10px;margin-top:3px;line-height:1.5}.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 6px;border:1px solid #4b5c4e;border-radius:4px;font:10px/1.3 var(--mono);color:#c8dbcb;background:#243329;white-space:nowrap}.pill.p1{color:var(--red);background:#3f2825;border-color:#865747}.pill.p2{color:var(--amber);background:#3b3523;border-color:#7c6842}.pill.p3{color:#bae2cb;background:#254035;border-color:#466958}.pill.p4{color:#b6c8b9;background:#2d352e;border-color:#4f6052}.pill.escalated{color:var(--accent);background:#35422b;border-color:#718b45}.pill.resolved{color:#99d4b3;background:#254035;border-color:#466958}.queue td:nth-child(4){font-size:11px}.details{position:sticky;top:14px}.detail-content{padding:21px 17px}.detail-content[hidden],.blank-state[hidden]{display:none!important}.detail-top{display:flex;justify-content:space-between;align-items:start;gap:10px}.detail-top .ticket-id{font-size:11px;margin:0}.detail-title{font-size:22px;letter-spacing:-.04em;line-height:1.25;margin:9px 0 6px;overflow-wrap:anywhere}.detail-meta{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.detail-desc{border-left:2px solid #66836a;padding:0 0 0 12px;margin:16px 0;white-space:pre-wrap;overflow-wrap:anywhere;color:#c7d4c9;max-height:180px;overflow:auto}.suggestion{background:linear-gradient(125deg,#253629,#1d2921);border:1px solid #4d6650;border-radius:8px;padding:13px;margin:15px 0}.suggestion-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.rule-tag{font:10px var(--mono);color:var(--accent);letter-spacing:.03em}.suggestion strong{font-size:14px}.suggestion-pills{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}.reason{font-size:12px;color:var(--muted);margin:0}.review-label{font:11px var(--mono);color:var(--teal);letter-spacing:.09em;text-transform:uppercase;margin:20px 0 10px}.review-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.review-fields .full{grid-column:1/-1}.review-note{font-size:11px;color:var(--muted);margin:9px 0 0}.detail-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}.detail-actions .btn{flex:1;min-width:110px}.status{font-size:12px;color:var(--teal);padding:10px 2px;min-height:1.4em;overflow-wrap:anywhere}.notice{font-size:12px;line-height:1.6;color:var(--muted);border:1px dashed #405346;padding:13px 14px;margin-top:12px;border-radius:8px}.notice strong{color:var(--text)}.notice button{margin-top:9px}.error{color:var(--red);background:#35241f;border:1px solid #76473b;padding:11px 13px;border-radius:8px;font-size:13px;margin:0 0 13px;overflow-wrap:anywhere}.error[hidden]{display:none}.blank-state{padding:28px;text-align:center;color:var(--muted)}.blank-state strong{display:block;color:var(--text);font-size:17px;margin-bottom:5px}.footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--dim);font:11px/1.65 var(--mono);padding:16px 0 30px}.footer a{color:var(--muted)}.footer a:hover{color:var(--accent)}.mobile-return{display:none}.mobile-return a{color:var(--teal)}
+@media(max-width:1050px){.shell{width:calc(100% - 30px)}.work{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.filter-bar{grid-template-columns:1fr 1fr}.queue th:first-child{width:40%}.queue th:nth-child(2){width:20%}.queue th:nth-child(3){width:17%}.queue th:nth-child(4){width:23%}}
+@media(max-width:760px){.shell{width:calc(100% - 26px)}.hero{padding:26px 0 19px}.work{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr;gap:8px}.metric{min-height:83px;padding:11px 13px}.metric-value{font-size:26px}.metric-label{font-size:10px}.details{position:static}.filter-bar{grid-template-columns:1fr 1fr}.queue{min-width:490px}.card-head{padding:13px}.detail-content{padding:16px}.detail-title{font-size:20px}.hero .actions{width:100%}.mobile-return{display:block}}
+@media(max-width:420px){.btn{font-size:11px;padding:8px 9px}.shell{width:calc(100% - 20px)}.metric-value span{display:none}.detail-actions .btn{min-width:90px}.detail-title{font-size:19px}.review-fields{grid-template-columns:1fr}}
+
+/* Shared SCRF free-core walkthrough; no JavaScript or dependencies. */
+.scrf-start{border:1px solid #405347;background:#17231c;color:#edf5ef;border-radius:12px;margin:0 0 22px;overflow:hidden;font:inherit;line-height:1.5}
+.scrf-start summary{display:flex;gap:12px;align-items:center;flex-wrap:wrap;cursor:pointer;padding:13px 16px;color:#eaf2eb;font-weight:700;list-style:none;outline-offset:-4px}
+.scrf-start summary::-webkit-details-marker{display:none}.scrf-start summary::before{content:"+";font-size:19px;color:#cafa70}.scrf-start[open] summary::before{content:"−"}
+.scrf-start summary:focus-visible{outline:2px solid #cafa70}
+.scrf-free{border:1px solid #668b4a;border-radius:4px;padding:3px 7px;color:#d1fc88;background:#233821;font:700 10px/1.4 ui-monospace,monospace;letter-spacing:.08em}
+.scrf-guide-hint{margin-left:auto;color:#a9bdac;font-size:12px;font-weight:500}
+.scrf-guide-body{border-top:1px solid #405347;padding:16px 20px 18px;color:#c0ccc3}.scrf-guide-body strong{color:#edf5ef}.scrf-guide-body p{margin:8px 0}.scrf-guide-lead{color:#d3e5d8}.scrf-guide-body ol{padding-left:22px;margin:12px 0}.scrf-guide-body li{padding:4px 0}
+.scrf-guide-upgrade{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#203326;border:1px solid #48634a;border-radius:8px;padding:13px 14px;margin:14px 0 6px}.scrf-guide-upgrade>div{flex:1;min-width:200px}.scrf-guide-upgrade p{font-size:13px;margin:4px 0}
+.scrf-guide-link{display:inline-block;background:#cafa70;color:#111a11!important;font-weight:800;padding:10px 14px;text-decoration:none!important;border-radius:7px;white-space:normal}.scrf-guide-link:hover{background:#e0ffaf}
+.scrf-guide-fineprint{font-size:12px;color:#a9bdac}.scrf-guide-fineprint a{color:#cafa70}.scrf-start a:focus-visible{outline:2px solid #cafa70;outline-offset:3px}
+@media(max-width:520px){.scrf-start summary{gap:8px;padding:10px 12px}.scrf-guide-hint{margin-left:0}.scrf-guide-body{padding:12px}.scrf-guide-upgrade>div{min-width:0}}
+@media print{.scrf-start{display:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="shell"><a class="brand" href="../../index.html" aria-label="SCRF portfolio"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>SCRF<span>.</span></a><a class="crumb" href="../../index.html#industry">← INDUSTRY LAB / IT SUPPORT</a><span class="crumb">DEMO · 02</span></div></header>
+<main class="shell">
+<div class="hero"><div><p class="eyebrow">Service desk operations / Queue review</p><h1>Task<em>Trace.</em></h1><p class="subtitle">A quick first pass for a support queue. Deterministic rules propose a category and urgency; a human agent reviews and overrides each decision.</p></div><div class="actions"><button class="btn" id="sample" type="button">↻ Load sample</button><label class="btn file-label" for="upload">↑ Import CSV<input type="file" id="upload" accept=".csv,text/csv" aria-label="Import ticket CSV"></label><button class="btn primary" id="export" type="button">↓ Export filtered queue</button></div></div>
+<details class="scrf-start">
+  <summary><span class="scrf-free">FREE CORE</span> Start here · Support ticket prioritization <span class="scrf-guide-hint">4 quick steps</span></summary>
+  <div class="scrf-guide-body">
+    <p class="scrf-guide-lead">Try the built-in example first. No account, installation, API key or payment required.</p>
+    <ol><li>Load sample to see ten fictional tickets. Alternatively, use Import CSV with ticket_id, subject and description (requestor and created_at are optional).</li><li>Select a ticket to inspect the suggested category, priority and reason. Review the original description.</li><li>Choose the correct category, priority and status; select Save decision or Escalate ticket. Escalation changes local status only.</li><li>Filter the queue if needed and select Export filtered queue to save the visible rows as CSV.</li></ol>
+    <p><strong>What you should see:</strong> The example starts with two P1, two P2, three P3 and three P4 tickets. The CSV includes rule suggestions and your final decisions.</p>
+    <p><strong>Use responsibly:</strong> Remove customer, employee and incident-sensitive details from imported data. Rules are suggestions, not security detection.</p>
+    <div class="scrf-guide-upgrade"><div><strong>Need a polished version for your business?</strong><p>ITSM connectors, company-specific routing rules, SLA dashboards and human-approved notifications. These are possible custom-build features, not part of the free tool.</p></div>
+      <a class="scrf-guide-link" href="https://github.com/SCRF-IT/scrf-it.portfolio.io/issues/new?title=TaskTrace%20custom%20build%20inquiry" target="_blank" rel="noopener noreferrer">Request a custom build ↗</a>
+    </div><p class="scrf-guide-fineprint">Feature requests on GitHub are public: describe the workflow, not private business, customer, employee or patient information. No payment is collected here. <a href="README.md">Detailed setup, CSV formats &amp; reviewer tests</a>.</p>
+  </div>
+</details>
+
+<div id="error" role="alert" class="error" hidden></div>
+<div class="metrics" aria-label="Queue metrics and quick filters">
+<button class="metric" data-quick="all" type="button" aria-pressed="true"><span class="metric-label">All tickets</span><span class="metric-value" id="statAll">0 <span>IN QUEUE</span></span></button>
+<button class="metric critical" data-quick="P1" type="button" aria-pressed="false"><span class="metric-label">P1 · Critical</span><span class="metric-value" id="statCritical">0</span></button>
+<button class="metric high" data-quick="P2" type="button" aria-pressed="false"><span class="metric-label">P2 · High</span><span class="metric-value" id="statHigh">0</span></button>
+<button class="metric escalated" data-quick="Escalated" type="button" aria-pressed="false"><span class="metric-label">Escalated</span><span class="metric-value" id="statEsc">0</span></button>
+</div>
+<div class="work">
+<section class="card" aria-labelledby="queue-title">
+<div class="card-head"><div><h2 id="queue-title" tabindex="-1">Prioritized queue</h2><p class="subtle">Unresolved first, urgency high to low</p></div><span id="queueCount" class="crumb" aria-live="polite"></span></div>
+<div class="filter-bar">
+<div class="field"><label for="search">Search</label><input id="search" type="search" placeholder="Ticket or keyword"></div>
+<div class="field"><label for="category">Category</label><select id="category"><option value="">All categories</option></select></div>
+<div class="field"><label for="priority">Urgency</label><select id="priority"><option value="">All priorities</option></select></div>
+<div class="field"><label for="statusFilter">Status</label><select id="statusFilter"><option value="">All statuses</option></select></div>
+</div>
+<div class="table-scroll" role="region" aria-label="Ticket queue table" tabindex="0"><table class="queue"><thead><tr><th>Ticket / Subject</th><th>Category</th><th>Urgency</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="noRows" class="blank-state" hidden><strong>No matching tickets</strong>Change the filters or load another CSV.</div>
+</section>
+<aside class="card details" aria-labelledby="detail-heading"><div class="card-head"><h2 id="detail-heading" tabindex="-1">Review ticket</h2><span class="crumb">HUMAN IN THE LOOP</span></div>
+<div id="detailBlank" class="blank-state" hidden><strong>Select a ticket</strong>Choose one in the queue to review the suggested routing.</div>
+<div class="detail-content" id="details">
+<div class="detail-top"><div class="ticket-id" id="detailId"></div><span class="pill" id="detailStatus"></span></div>
+<h3 class="detail-title" id="detailTitle"></h3><div class="detail-meta" id="detailMeta"></div><p class="detail-desc" id="detailDesc"></p>
+<div class="suggestion"><div class="suggestion-head"><strong>Rule suggestion</strong><span class="rule-tag">DETERMINISTIC / REVIEW</span></div><div class="suggestion-pills"><span class="pill" id="suggestCat"></span><span class="pill" id="suggestPri"></span></div><p class="reason" id="reason"></p></div>
+<p class="review-label">Agent decision</p>
+<div class="review-fields"><div class="field"><label for="editCategory">Category</label><select id="editCategory"></select></div><div class="field"><label for="editPriority">Urgency</label><select id="editPriority"></select></div><div class="field full"><label for="editStatus">Status</label><select id="editStatus"></select></div></div>
+<p class="review-note" id="reviewNote"></p>
+<div class="detail-actions"><button type="button" class="btn primary" id="save">Save decision</button><button type="button" class="btn" id="restore">Restore rules</button><button type="button" class="btn warn" id="escalate">Escalate ticket ↑</button></div><p class="review-note mobile-return"><a href="#queue-title">↑ Return to queue</a></p>
+</div></aside>
+</div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<div class="notice"><strong>Import format:</strong> UTF-8 CSV with required columns <code>ticket_id,subject,description</code> and optional <code>requestor,created_at</code>. Import replaces the current local queue after validation. Data stays in this browser. The rule suggestions are deliberately simple; verify incident severity using your organization's policies. No real help desk, notification or AI integration.
+<br><button type="button" class="btn" id="downloadSample">Download example CSV</button></div>
+<footer class="footer"><span>TASKTRACE · LOCAL RULE ENGINE / HUMAN REVIEW</span><a href="../../index.html">← Back to SCRF portfolio</a></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const storageKey="scrf.tickettriage.v1";
+const categories=["Security","Availability","Access","Billing","Performance","Bug","General"];
+const priorities=["P1","P2","P3","P4"];
+const statuses=["New","In progress","Escalated","Resolved"];
+const priorityNames={P1:"P1 · Critical",P2:"P2 · High",P3:"P3 · Normal",P4:"P4 · Low"};
+const sampleRecords=[
+ ["SD-1042","Multiple users report portal outage","The customer portal is down and unavailable for all users. Requests fail with HTTP 503.","Operations desk","2027-01-08 08:10"],
+ ["SD-1043","Suspicious account activity","An employee clicked a phishing link and reports a possible compromised account. Primary mailbox is sending strange messages.","Security contact","2027-01-08 08:13"],
+ ["SD-1044","Payroll export blocked","Finance cannot access the reporting workspace; payroll deadline today. Work is blocked for two analysts.","Finance desk","2027-01-08 08:16"],
+ ["SD-1045","Checkout unusually slow","Checkout pages are very slow, with intermittent timeouts. Several users are affected.","Store operations","2027-01-08 08:28"],
+ ["SD-1046","Duplicate monthly subscription charge","The invoice shows two payment entries for the same monthly plan. Please review the billing history.","Billing contact","2027-01-08 08:35"],
+ ["SD-1047","New team member needs access","Please create a new account for training. No urgent deadline.","People operations","2027-01-08 08:42"],
+ ["SD-1048","Report sort button returns error","When sorting the activity report by date, the browser displays an error. Workaround: export to CSV.","Analyst desk","2027-01-08 08:49"],
+ ["SD-1049","Request for a help article","Could you share the documentation for exporting saved filters? How do I use the feature?","Learning desk","2027-01-08 09:02"],
+ ["SD-1050","Desktop app freezes after update","User reports app crashes when saving a draft after an update. A local backup is available.","Support desk","2027-01-08 09:10"],
+ ["SD-1051","Password reset request","User forgot password and needs a routine password reset. No other users affected.","Access desk","2027-01-08 09:13"]
+];
+function classify(t){
+  const s=(t.subject+" "+t.description).toLowerCase();
+  const urgencyText=s.replace(/\bno urgent deadline\b/g,"");
+  let category="General",categoryWhy="No specific routing keyword matched";
+  const categoryRules=[
+    ["Security",/\b(phish(?:ing)?|ransomware|malware|compromis(?:ed|e)|data breach|data leak|suspicious (?:login|activity|account)|credential theft|unauthori[sz]ed (?:access|login))\b/,"security or account-compromise signal"],
+    ["Availability",/\b(outage|unavailable|service down|portal is down|system (?:is )?down|http\s*503|cannot reach|unable to connect)\b/,"service unavailable or outage signal"],
+    ["Billing",/\b(invoice|billing|subscription charge|refund|payment|overcharg(?:ed|e))\b/,"invoice, charge or payment signal"],
+    ["Access",/\b(password|login|log in|sign in|locked out|access|new account|permission|authenticat(?:e|ion))\b/,"account, authentication or access signal"],
+    ["Performance",/\b(slow(?:ness|ly)?|timeouts?|latency|performance|lag|delays?)\b/,"latency or performance signal"],
+    ["Bug",/\b(error|crash(?:es|ed)?|bug|broken|freez(?:e|es|ing)|unexpected behavior|not working)\b/,"error, crash or feature defect signal"]
+  ];
+  for(const [cat,pattern,why] of categoryRules){if(pattern.test(s)){category=cat;categoryWhy=why;break;}}
+  let priority="P3",priorityWhy="routine issue, impact not explicitly high";
+  if(category==="Security"&&/\b(phish(?:ing)?|ransomware|malware|compromis(?:ed|e)|data breach|data leak|credential theft|unauthori[sz]ed (?:login|access))\b/.test(s)){
+    priority="P1";priorityWhy="potential malicious activity or compromise";
+  }else if(category==="Availability"&&/\b(all users|everyone|company[- ]wide|system[- ]wide|entire (?:site|company|team|system)|production (?:is )?down)\b/.test(s)){
+    priority="P1";priorityWhy="availability issue with widespread impact";
+  }else if(category==="Availability"||category==="Security"||/\b(urgent|deadline today|work is blocked|cannot work|several users|multiple users|business critical|time sensitive)\b/.test(urgencyText)){
+    priority="P2";priorityWhy="time-sensitive, multi-user, availability or security signal";
+  }else if(/\b(how do i|documentation|help article|feature request|general question|routine password reset|no urgent deadline)\b/.test(s)){
+    priority="P4";priorityWhy="informational or explicitly routine request";
+  }
+  return {category,priority,reason:`Routing: ${categoryWhy}. Urgency: ${priorityWhy}.`};
+}
+function makeTicket(record){
+  const result=classify(record);
+  return {...record,suggested:result,category:result.category,priority:result.priority,status:"New"};
+}
+function sampleTickets(){return sampleRecords.map(([ticket_id,subject,description,requestor,created_at])=>makeTicket({ticket_id,subject,description,requestor,created_at}));}
+// RFC-4180-style quoted cells, LF/CRLF, escaped double quotes, multi-line text.
+function parseCSV(raw){
+  raw=String(raw).replace(/^\uFEFF/,"");
+  if(raw.length>500000)throw new Error("CSV text is too large (limit 500,000 characters).");
+  let rows=[],row=[],cell="",quoted=false,closed=false;
+  const pushCell=()=>{row.push(cell);cell="";closed=false;};
+  const pushRow=()=>{pushCell();if(row.some(v=>v.trim()!==""))rows.push(row);row=[];};
+  for(let i=0;i<raw.length;i++){
+    const ch=raw[i];
+    if(quoted){
+      if(ch==='"'){if(raw[i+1]==='"'){cell+='"';i++;}else{quoted=false;closed=true;}}else cell+=ch;
+    }else if(ch==="," ){pushCell();}
+    else if(ch==="\r"||ch==="\n"){if(ch==="\r"&&raw[i+1]==="\n")i++;pushRow();}
+    else if(closed){throw new Error("Unexpected text after a closing quote. Check CSV quoting.");}
+    else if(ch==='"'){if(cell!=="") throw new Error("Quote inside an unquoted CSV field.");quoted=true;}
+    else cell+=ch;
+  }
+  if(quoted)throw new Error("An opening quote has no closing quote.");
+  if(cell!==""||row.length||closed)pushRow();
+  return rows;
+}
+function parseTicketCSV(raw){
+  const rows=parseCSV(raw);if(rows.length<2)throw new Error("CSV needs a header row and at least one ticket.");
+  if(rows.length>501)throw new Error("The demo accepts up to 500 tickets per import.");
+  const header=rows.shift().map(v=>v.trim().toLowerCase());
+  if(new Set(header).size!==header.length)throw new Error("Duplicate header names are not allowed.");
+  for(const field of ["ticket_id","subject","description"])if(!header.includes(field))throw new Error(`Missing required column: ${field}.`);
+  const seen=new Set();
+  return rows.map((row,i)=>{
+    if(row.length!==header.length)throw new Error(`Ticket row ${i+2} has the wrong number of columns.`);
+    const read=key=>header.includes(key)?row[header.indexOf(key)].trim():"";
+    const record=Object.fromEntries(["ticket_id","subject","description","requestor","created_at"].map(k=>[k,read(k)]));
+    if(!record.ticket_id||!record.subject||!record.description)throw new Error(`Row ${i+2} is missing a ticket ID, subject or description.`);
+    for(const [k,v] of Object.entries(record)){const cap=k==="description"?5000:k==="subject"?250:150;if(v.length>cap)throw new Error(`Row ${i+2}: ${k} exceeds ${cap} characters.`);}
+    if(seen.has(record.ticket_id.toLowerCase()))throw new Error(`Duplicate ticket ID: ${record.ticket_id}.`);
+    seen.add(record.ticket_id.toLowerCase());
+    return makeTicket(record);
+  });
+}
+function escapeCSV(value,protect=true){
+  let s=String(value??"");
+  // Keep spreadsheet applications from interpreting imported text as a formula.
+  if(protect&&/^[\s]*[=+\-@]/.test(s))s="'"+s;
+  return '"'+s.replace(/"/g,'""')+'"';
+}
+function csvContent(headers,records,protect=true){return [headers.join(","),...records.map(row=>row.map(v=>escapeCSV(v,protect)).join(","))].join("\r\n")+"\r\n";}
+const inputHeaders=["ticket_id","subject","description","requestor","created_at"];
+const exportHeaders=[...inputHeaders,"suggested_category","suggested_priority","category","priority","status","rule_reason","human_override"];
+function makeExport(ts){return csvContent(exportHeaders,ts.map(t=>[...inputHeaders.map(k=>t[k]),t.suggested.category,t.suggested.priority,t.category,t.priority,t.status,t.suggested.reason,t.category!==t.suggested.category||t.priority!==t.suggested.priority?"yes":"no"]));}
+function sortQueue(ts){return [...ts].sort((a,b)=>(a.status==="Resolved")-(b.status==="Resolved")||priorities.indexOf(a.priority)-priorities.indexOf(b.priority)||(a.created_at||"").localeCompare(b.created_at||"")||a.ticket_id.localeCompare(b.ticket_id));}
+function load(){
+  try{const list=JSON.parse(localStorage.getItem(storageKey)||"null");if(Array.isArray(list)&&list.length>0&&list.length<=500&&list.every(t=>t&&inputHeaders.every(k=>typeof t[k]==="string")&&categories.includes(t.category)&&priorities.includes(t.priority)&&statuses.includes(t.status))){return list.map(t=>({...t,suggested:classify(t)}));}}catch{}
+  return sampleTickets();
+}
+let tickets=load(),selectedId=null,quick="all";
+function notify(text){$("status").textContent=text;}
+function showError(message=""){$("error").hidden=!message;$("error").textContent=message;}
+function persist(message){try{localStorage.setItem(storageKey,JSON.stringify(tickets));notify(message+" Saved in this browser.");}catch{notify(message+" Local storage unavailable; changes are session-only.");}}
+function populateSelect(id,options,label=x=>x){for(const value of options){const o=document.createElement("option");o.value=value;o.textContent=label(value);$(id).append(o);}}
+populateSelect("category",categories);populateSelect("priority",priorities,p=>priorityNames[p]);populateSelect("statusFilter",statuses);
+populateSelect("editCategory",categories);populateSelect("editPriority",priorities,p=>priorityNames[p]);populateSelect("editStatus",statuses);
+function getFiltered(){
+  const query=$("search").value.trim().toLowerCase(),category=$("category").value,priority=$("priority").value,status=$("statusFilter").value;
+  return sortQueue(tickets.filter(t=>(!query||inputHeaders.some(k=>t[k].toLowerCase().includes(query)))&&(!category||t.category===category)&&(!priority||t.priority===priority)&&(!status||t.status===status)));
+}
+function setMetric(id,count,tail=""){const el=$(id);el.replaceChildren(document.createTextNode(String(count)));if(tail){const tag=document.createElement("span");tag.textContent=tail;el.append(tag);}}
+function metrics(){
+  setMetric("statAll",tickets.length,"IN QUEUE");
+  setMetric("statCritical",tickets.filter(t=>t.priority==="P1").length);
+  setMetric("statHigh",tickets.filter(t=>t.priority==="P2").length);
+  setMetric("statEsc",tickets.filter(t=>t.status==="Escalated").length);
+}
+function badge(text,type=""){const sp=document.createElement("span");sp.className="pill"+(type?" "+type:"");sp.textContent=text;return sp;}
+function statusClass(status){return status==="Escalated"?"escalated":status==="Resolved"?"resolved":"";}
+function renderDetail(){
+  const t=tickets.find(t=>t.ticket_id===selectedId);
+  $("detailBlank").hidden=!!t;$("details").hidden=!t;
+  if(!t)return;
+  $("detailId").textContent=t.ticket_id;$("detailTitle").textContent=t.subject;
+  $("detailMeta").textContent=[t.requestor,t.created_at].filter(Boolean).join(" · ")||"Requestor and time not provided";
+  $("detailDesc").textContent=t.description;
+  $("detailStatus").textContent=t.status;$("detailStatus").className="pill "+statusClass(t.status);
+  $("suggestCat").textContent=t.suggested.category;$("suggestPri").textContent=priorityNames[t.suggested.priority];$("suggestPri").className="pill "+t.suggested.priority.toLowerCase();$("reason").textContent=t.suggested.reason;
+  $("editCategory").value=t.category;$("editPriority").value=t.priority;$("editStatus").value=t.status;
+  $("reviewNote").textContent=(t.category!==t.suggested.category||t.priority!==t.suggested.priority)?"Human override saved. The original suggestion is preserved.":"Routing matches the rule suggestion. Save to confirm or override it.";
+  $("escalate").disabled=t.status==="Escalated"||t.status==="Resolved";
+}
+function renderQueue(){
+  const visible=getFiltered();
+  if(!visible.some(t=>t.ticket_id===selectedId))selectedId=visible[0]?.ticket_id??null;
+  const frag=document.createDocumentFragment();
+  for(const t of visible){
+    const tr=document.createElement("tr");tr.classList.toggle("selected",t.ticket_id===selectedId);
+    const ticket=document.createElement("td"),button=document.createElement("button");button.type="button";button.className="ticket-button";button.setAttribute("aria-pressed",String(t.ticket_id===selectedId));button.setAttribute("aria-label",`Review ${t.ticket_id}: ${t.subject}`);
+    const id=document.createElement("span");id.className="ticket-id";id.textContent=t.ticket_id;
+    button.append(id,document.createTextNode(t.subject));button.addEventListener("click",()=>{selectedId=t.ticket_id;renderQueue();renderDetail();if(innerWidth<=760){$("detail-heading").focus();}else{const selected=$("rows").querySelector('button[aria-pressed="true"]');selected?.focus();}});
+    ticket.append(button);
+    if(t.requestor){const r=document.createElement("div");r.className="ticket-requestor";r.textContent=t.requestor;ticket.appendChild(r);}
+    const cat=document.createElement("td");cat.textContent=t.category;
+    const p=document.createElement("td");p.append(badge(t.priority,t.priority.toLowerCase()));
+    const s=document.createElement("td");s.append(badge(t.status,statusClass(t.status)));
+    tr.append(ticket,cat,p,s);frag.append(tr);
+  }
+  $("rows").replaceChildren(frag);$("queueCount").textContent=`${visible.length} / ${tickets.length} tickets`;$("noRows").hidden=!!visible.length;$("export").disabled=visible.length===0;
+}
+function render(){metrics();renderQueue();renderDetail();}
+function renderQuick(){document.querySelectorAll("[data-quick]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.quick===quick)));}
+function clearFilters(){for(const id of ["search","category","priority","statusFilter"])$(id).value="";quick="all";renderQuick();}
+function setTickets(list,message){tickets=list;selectedId=null;clearFilters();showError();render();persist(message);}
+for(const id of ["search","category","priority","statusFilter"]){$(id).addEventListener("input",()=>{quick=(!$("search").value&&!$("category").value&&!$("priority").value&&!$("statusFilter").value)?"all":null;renderQuick();renderQueue();renderDetail();});}
+document.querySelectorAll("[data-quick]").forEach(b=>b.addEventListener("click",()=>{clearFilters();quick=b.dataset.quick;if(priorities.includes(quick))$("priority").value=quick;else if(quick==="Escalated")$("statusFilter").value=quick;renderQuick();renderQueue();renderDetail();}));
+$("save").addEventListener("click",()=>{
+ const t=tickets.find(x=>x.ticket_id===selectedId);if(!t)return;
+ t.category=$("editCategory").value;t.priority=$("editPriority").value;t.status=$("editStatus").value;
+ render();persist(t.ticket_id+" decision updated.");
+});
+$("restore").addEventListener("click",()=>{
+ const t=tickets.find(x=>x.ticket_id===selectedId);if(!t)return;
+ t.category=t.suggested.category;t.priority=t.suggested.priority;
+ render();persist(t.ticket_id+" routing restored to rules; status unchanged.");
+});
+$("escalate").addEventListener("click",()=>{
+ const t=tickets.find(x=>x.ticket_id===selectedId);if(!t||t.status==="Resolved")return;
+ t.category=$("editCategory").value;t.priority=$("editPriority").value;t.status="Escalated";
+ render();persist(t.ticket_id+" escalated locally. No external notification sent.");
+});
+$("sample").addEventListener("click",()=>{if(confirm("Replace the current local queue with ten fictional tickets?"))setTickets(sampleTickets(),"Ten example tickets loaded.");});
+$("upload").addEventListener("change",async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ try{
+   if(file.size>500000)throw new Error("CSV file exceeds 500 KB.");
+   const text=await file.text(),parsed=parseTicketCSV(text);
+   if(confirm(`Replace the local queue with ${parsed.length} validated CSV tickets?`))setTickets(parsed,`${parsed.length} ticket(s) imported.`);
+   else notify("Import cancelled; queue unchanged.");
+ }catch(error){showError("Import rejected; current queue unchanged. "+error.message);notify("Import failed.");}
+ finally{e.target.value="";}
+});
+function download(name,content){const url=URL.createObjectURL(new Blob(["\uFEFF",content],{type:"text/csv;charset=utf-8;"}));const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+$("export").addEventListener("click",()=>{const list=getFiltered();if(!list.length)return;download("tasktrace-queue.csv",makeExport(list));notify(`${list.length} visible ticket(s) exported in queue order.`);});
+$("downloadSample").addEventListener("click",()=>download("tasktrace-example.csv",csvContent(inputHeaders,sampleRecords)));
+window.TaskTrace={parseCSV,parseTicketCSV,classify,makeTicket,sortQueue,sampleTickets,makeExport,csvContent};
+render();notify("Ready · fictional example or your locally saved queue.");
+</script>
+</body>
+</html>

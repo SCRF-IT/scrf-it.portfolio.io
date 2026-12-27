@@ -1,0 +1,7 @@
+sku,item,location,on_hand,reorder_point
+BOX-S,Small shipping box,A-01,120,35
+TAPE-01,Packing tape,A-02,38,15
+MAIL-M,Medium bubble mailer,A-03,50,20
+LBL-4X6,Thermal label roll,B-01,8,10
+WRAP-01,Recycled packing paper,B-02,15,5
+BOX-L,Large shipping box,C-01,6,4

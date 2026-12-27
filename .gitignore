@@ -1,0 +1,3 @@
+qa/generated/
+**/__pycache__/
+*.pyc
